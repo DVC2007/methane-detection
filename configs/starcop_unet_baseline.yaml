@@ -1,0 +1,35 @@
+project: methane-detection
+experiment_group: unet_baseline
+seed: 42
+data:
+  dataset_name: STARCOP
+  manifest: manifests/manifest.csv
+  split_file: manifests/splits.csv
+  channels: rgb_mag1c
+  target_size: 256
+  num_workers: 0
+model:
+  name: compact_unet
+  task: segmentation
+  in_channels: 4
+  base_channels: 24
+  dropout: 0.1
+training:
+  epochs: 25
+  batch_size: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  augment: true
+  device: auto
+  loss:
+    name: bce_dice
+    bce_weight: 0.5
+    dice_weight: 0.5
+    pos_weight: 5.0
+  curriculum:
+    use_sampler: false
+    enabled: false
+    weak_loss_weight: 1.0
+evaluation:
+  threshold: 0.5
+  primary_metric: micro_dice

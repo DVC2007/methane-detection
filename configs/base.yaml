@@ -1,21 +1,25 @@
-# Provisional configuration. Update after the team verifies the dataset,
-# label format, and task definition. These are not experimental results.
+# Locked Phase 1 base configuration for STARCOP AVIRIS-NG segmentation.
+# Dataset access, schema, and channel normalization verified against STARCOP GeoTIFFs.
 project: methane-detection
 seed: 42
 data:
-  dataset_name: null
+  dataset_name: STARCOP
   manifest: manifests/manifest.csv
   split_file: manifests/splits.csv
+  channels: rgb_mag1c
+  target_size: 256
   num_workers: 0
 model:
-  name: baseline
+  name: compact_unet
   task: segmentation
-  in_channels: null
+  in_channels: 4
+  base_channels: 24
+  dropout: 0.1
 training:
-  epochs: 10
-  batch_size: 4
+  epochs: 25
+  batch_size: 8
   learning_rate: 0.001
   device: auto
 evaluation:
   threshold: 0.5
-  primary_metric: f1
+  primary_metric: micro_dice

@@ -1,0 +1,30 @@
+{
+  "mode": "mock_demo",
+  "note": "Self-contained mock demonstration record so the Streamlit viewer renders cleanly on a fresh checkout without raw satellite data or live model training. Real team-measured numbers live under results/<run_id>/eval_test/metrics.json.",
+  "run_id": "mock_demo_run_000",
+  "model_name": "compact_unet_demo_placeholder",
+  "split": "mock_only",
+  "seed": 42,
+  "metrics": {
+    "micro_dice": 0.0,
+    "micro_iou": 0.0,
+    "pixel_recall": 0.0,
+    "false_positive_rate": 0.0
+  },
+  "samples": [
+    {
+      "sample_id": "mock_scene_strong_plume_001",
+      "plume_strength": "strong",
+      "qplume_kgh": null,
+      "crs": "EPSG:32613",
+      "note": "Synthetic 64x64 preview generated on-the-fly when no real results/<run_id>/ folder is present."
+    },
+    {
+      "sample_id": "mock_scene_weak_plume_002",
+      "plume_strength": "weak",
+      "qplume_kgh": null,
+      "crs": "EPSG:32613",
+      "note": "Synthetic weak-plume preview placeholder."
+    }
+  ]
+}
