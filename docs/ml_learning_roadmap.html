@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methane Detection ML — Interactive Learning Roadmap</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0f172a;
+      --bg-card: #131d33;
+      --bg-soft: #1b2845;
+      --border: #263659;
+      --text: #e6edf7;
+      --muted: #93a6c8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #f43f5e;
+      --purple: #a78bfa;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --code-bg: #0a1020;
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3fa;
+      --border: #d5dfef;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-2: #0284c7;
+      --amber: #d97706;
+      --danger: #e11d48;
+      --purple: #7c3aed;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --code-bg: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--amber), var(--accent));
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+    .progress-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-row strong { color: var(--text); }
+    .progress-bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .nav-badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+    .nav-badge.done {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .sidebar-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0d9488);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 32px clamp(18px, 4vw, 56px) 80px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 45%),
+                  var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 1rem; max-width: 72ch; }
+    .plan-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .plan-day {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .plan-day strong { display: block; color: var(--accent-2); margin-bottom: 2px; }
+
+    /* Module Sections */
+    .module {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .module-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+    .module h2 {
+      margin: 4px 0 0;
+      font-size: 1.42rem;
+      letter-spacing: -0.02em;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .pill {
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+    }
+    .pill-time { color: var(--muted); font-family: inherit; }
+
+    /* Callouts & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .info-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .info-box h4 { margin: 0 0 6px; font-size: 0.94rem; }
+    .info-box p, .info-box li { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .info-box ul { padding-left: 18px; margin: 6px 0 0; }
+    .callout-warn {
+      border-left: 4px solid var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .callout-warn strong { color: var(--amber); }
+    .callout-ok {
+      border-left: 4px solid var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .callout-ok strong { color: var(--accent); }
+    .callout-danger {
+      border-left: 4px solid var(--danger);
+      background: rgba(244, 63, 94, 0.08);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .callout-danger strong { color: var(--danger); }
+
+    /* Interactive Lab Container */
+    .lab {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .lab-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lab-title h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--accent-2);
+    }
+    .sim-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(167, 139, 250, 0.16);
+      color: var(--purple);
+      font-weight: 700;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0 14px;
+    }
+    label.slider-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-width: 190px;
+      flex: 1;
+    }
+    label.slider-label strong { color: var(--text); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .kpi {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .kpi .k-label { font-size: 0.74rem; color: var(--muted); display: block; }
+    .kpi .k-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; display: block; }
+    .kpi.good .k-val { color: var(--accent); }
+    .kpi.warn .k-val { color: var(--amber); }
+    .kpi.bad .k-val { color: var(--danger); }
+
+    canvas {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Accordion */
+    details {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    details[open] summary { margin-bottom: 10px; }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      background: var(--bg-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    pre { margin: 0; white-space: pre-wrap; }
+
+    /* U-Net Explorer */
+    .unet-diagram {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(64px, 1fr));
+      gap: 6px;
+      align-items: end;
+      padding: 16px 8px;
+      overflow-x: auto;
+    }
+    .unet-node {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-soft);
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.72rem;
+    }
+    .unet-node:hover, .unet-node.selected {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.18);
+      transform: translateY(-3px);
+    }
+    .unet-node strong { display: block; font-size: 0.78rem; color: var(--text); }
+    .unet-node span { color: var(--muted); font-size: 0.68rem; }
+
+    /* Pixel Grid (Widget 6) */
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 40px);
+      gap: 4px;
+      justify-content: start;
+      user-select: none;
+    }
+    .px-cell {
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .px-cell:hover { transform: scale(1.06); }
+    .px-tn { background: #162038; color: #64748b; }
+    .px-tp { background: rgba(16, 185, 129, 0.78); color: #fff; border-color: #34d399; }
+    .px-fp { background: rgba(244, 63, 94, 0.78); color: #fff; border-color: #fb7185; }
+    .px-fn { background: rgba(56, 189, 248, 0.35); color: #e0f2fe; border-color: #38bdf8; }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .quiz-box h4 { margin: 0 0 10px; font-size: 0.95rem; color: var(--amber); }
+    .quiz-q { margin-bottom: 12px; }
+    .quiz-q p { margin: 0 0 8px; font-weight: 600; font-size: 0.9rem; }
+    .quiz-opts { display: grid; gap: 6px; }
+    .quiz-opt {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--accent-2); }
+    .quiz-opt.correct { border-color: var(--accent); background: rgba(16, 185, 129, 0.18); }
+    .quiz-opt.wrong { border-color: var(--danger); background: rgba(244, 63, 94, 0.16); }
+    .quiz-fb {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin: 10px 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: var(--bg-soft); color: var(--text); font-weight: 700; }
+    .tier-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .tier-CRITICAL { background: rgba(244, 63, 94, 0.22); color: #fb7185; }
+    .tier-ELEVATED { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .tier-MONITOR { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+    .tier-CLEAR { background: rgba(148, 163, 184, 0.18); color: var(--muted); }
+
+    /* Bar chart mini */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 56px;
+      gap: 10px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 0.82rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: var(--bg-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Flight split strips */
+    .flight-strip {
+      display: grid;
+      grid-template-columns: 130px repeat(5, 1fr);
+      gap: 6px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 0.78rem;
+    }
+    .tile-chip {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+    .split-train { background: rgba(56, 189, 248, 0.22); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .split-val { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .split-test { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-soft);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .check-item input { margin-top: 4px; transform: scale(1.2); accent-color: var(--accent); }
+
+    /* Resources links */
+    .res-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .res-link {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .res-link:hover { border-color: var(--accent-2); }
+
+    /* Glossary Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 40;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 92vw);
+      height: 100vh;
+      background: var(--bg-elev);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      transition: right 0.25s ease;
+      z-index: 50;
+    }
+    .drawer.open { right: 0; }
+    .drawer input[type="search"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      margin: 10px 0 14px;
+      font-size: 0.9rem;
+    }
+    .gloss-item {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+    }
+    .gloss-item strong { color: var(--accent-2); display: block; font-size: 0.9rem; }
+    .gloss-item span { font-size: 0.83rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>CH₄ ML Mission Control</span>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-row">
+        <span>Course Mastery</span>
+        <strong id="progressPct">0%</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-row" style="margin-top:8px; margin-bottom:0;">
+        <span>Quizzes &amp; Checks</span>
+        <strong id="xpText">0 / 12 done</strong>
+      </div>
+    </div>
+
+    <ul class="nav-list" id="navList">
+      <li><a class="nav-link active" href="#mod1"><span>1. What Is ML?</span><span class="nav-badge" id="badge-q1">Lab</span></a></li>
+      <li><a class="nav-link" href="#mod2"><span>2. Data &amp; Leakage</span><span class="nav-badge" id="badge-q2">Lab</span></a></li>
+      <li><a class="nav-link" href="#mod3"><span>3. How NNs Learn</span><span class="nav-badge" id="badge-q3">Lab</span></a></li>
+      <li><a class="nav-link" href="#mod4"><span>4. U-Net &amp; Imbalance</span><span class="nav-badge" id="badge-q4">Lab</span></a></li>
+      <li><a class="nav-link" href="#mod5"><span>5. Curriculum &amp; Ablation</span><span class="nav-badge" id="badge-q5">Lab</span></a></li>
+      <li><a class="nav-link" href="#mod6"><span>6. Metrics &amp; Industry $</span><span class="nav-badge" id="badge-q6">Lab</span></a></li>
+      <li><a class="nav-link" href="#mod7"><span>7. Integrity &amp; Roles</span><span class="nav-badge" id="badge-q7">Quiz</span></a></li>
+    </ul>
+
+    <div class="sidebar-actions">
+      <button class="btn" id="openGlossaryBtn">Search ML Glossary (24 terms)</button>
+      <button class="btn" id="themeToggleBtn">Switch to Light Mode</button>
+      <button class="btn btn-sm" id="resetProgressBtn" style="color:var(--muted);">Reset Saved Progress</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">5-Person Student Research Team · Pre-Role Interactive Bootcamp</div>
+      <h1>Learn Machine Learning by Detecting Methane Leaks from Space</h1>
+      <p>
+        Before we assign roles (Members 1–4), complete this interactive 5-day roadmap. Every ML concept — from tensors and U-Nets to curriculum learning, IoU, and false-alarm truck-roll economics — is taught directly through our real <strong>STARCOP AVIRIS-NG</strong> repository (<code>methane-detection</code>). Play with every widget, pass all 7 quick checks, and finish the Role-Matcher at the bottom!
+      </p>
+      <div class="callout-ok" style="margin:0;">
+        <strong>Scientific Integrity Note:</strong> All interactive playgrounds below are <em>educational simulations</em> built to teach intuition. No team-measured test scores are claimed until our real STARCOP training runs finish and save verified <code>results/&lt;run_id&gt;/</code> folders.
+      </div>
+      <div class="plan-strip">
+        <div class="plan-day"><strong>Day 1 (~2 hrs)</strong>Modules 1 &amp; 2: ML basics, GeoTIFFs &amp; leakage</div>
+        <div class="plan-day"><strong>Day 2 (~2.5 hrs)</strong>Module 3: Neural nets, PyTorch &amp; training loops</div>
+        <div class="plan-day"><strong>Day 3 (~2 hrs)</strong>Module 4: U-Net &amp; &lt;1% class imbalance</div>
+        <div class="plan-day"><strong>Day 4 (~2 hrs)</strong>Modules 5 &amp; 6: SW-CL curriculum, IoU &amp; triage $</div>
+        <div class="plan-day"><strong>Day 5 (~1.5 hrs)</strong>Module 7: Integrity, setup check &amp; role match</div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section class="module" id="mod1">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 1 · Foundations</div>
+          <h2>What Is Machine Learning? (Rule-Based vs. Learned Detectors)</h2>
+        </div>
+        <span class="pill pill-time">~45 min · 1 Live Lab</span>
+      </div>
+
+      <p>
+        Methane (CH₄) is invisible to human eyes and carries <strong>86× the warming power of CO₂</strong> over 20 years. NASA's airborne <strong>AVIRIS-NG</strong> hyperspectral camera measures infrared light where methane absorbs energy and produces a physics map called <code>mag1c</code> (measured in <code>ppm·m</code>).
+      </p>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h4>Plain-English Analogy</h4>
+          <p>A <strong>rule-based detector</strong> is like a smoke alarm that rings whenever air gets hot — so cooking dinner sets it off. A <strong>Machine Learning detector</strong> looks at both heat <em>and</em> the visual scene (stove vs. house fire) learned from hundreds of labeled examples.</p>
+        </div>
+        <div class="info-box">
+          <h4>3 ML Tasks in Methane Monitoring</h4>
+          <ul>
+            <li><strong>Classification:</strong> Does this photo contain a leak? (Yes/No)</li>
+            <li><strong>Semantic Segmentation (Our Core Task):</strong> Paint the exact pixels of the gas cloud.</li>
+            <li><strong>Regression / Quantification:</strong> Estimate leak rate in <code>kg/h</code> (disabled until wind speed is verified).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill">src/models/threshold_baseline.py</span>
+        <span class="pill">src/models/unet.py</span>
+        <span class="pill">configs/starcop_threshold_baseline.yaml</span>
+      </div>
+
+      <!-- Widget 1 -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #1 — "Beat the Threshold" Challenge</h3>
+          <span class="sim-tag">Educational Simulation</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
+          Drag the <code>mag1c</code> cutoff slider below. Can you find a single threshold that catches <strong>both</strong> the Strong Plume and the Faint Weak Leak <em>without</em> triggering a costly false alarm on the Shiny Rooftop?
+        </p>
+        <div class="controls">
+          <label class="slider-label">
+            <span>Physics Cutoff Threshold: <strong id="w1ThreshVal">500 ppm·m</strong></span>
+            <input type="range" id="w1Thresh" min="100" max="1200" step="25" value="500" />
+          </label>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <canvas id="w1Canvas" width="380" height="230"></canvas>
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi" id="w1StrongKpi"><span class="k-label">Strong Plume (1050)</span><span class="k-val">—</span></div>
+              <div class="kpi" id="w1WeakKpi"><span class="k-label">Weak Leak (360)</span><span class="k-val">—</span></div>
+              <div class="kpi" id="w1RoofKpi"><span class="k-label">Shiny Roof Decoy (680)</span><span class="k-val">—</span></div>
+            </div>
+            <p id="w1Verdict" style="font-size:0.86rem; color:var(--muted); margin:8px 0 0;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Common Beginner Mistake:</strong> Jumping straight into deep learning without testing a simple physics baseline first. We always run <code>threshold_baseline.py</code> first (tuned strictly on <code>val</code>) so we can prove deep learning genuinely beats a simple rule!
+      </div>
+
+      <div class="quiz-box" data-quiz="q1">
+        <h4>Self-Check Quiz #1</h4>
+        <div class="quiz-q">
+          <p>Why can't a single fixed <code>mag1c</code> threshold solve real-world satellite methane detection?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A) Because <code>mag1c.tif</code> files cannot be opened in Python.</button>
+            <button class="quiz-opt" data-correct="true">B) Because non-methane surfaces (shiny roofs, roads) produce high matched-filter spikes while faint leaks sit below high cutoffs — forcing a painful false-alarm vs. missed-leak tradeoff.</button>
+            <button class="quiz-opt" data-correct="false">C) Because methane is always bright green in normal RGB photos.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="res-list">
+        <a class="res-link" href="https://www.nature.com/articles/s41598-023-44918-6" target="_blank" rel="noopener">STARCOP Paper (Růžička et al., 2023)</a>
+        <a class="res-link" href="https://github.com/skills/introduction-to-github" target="_blank" rel="noopener">GitHub Skills: Intro to GitHub</a>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section class="module" id="mod2">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 2 · Data &amp; Geospatial Engineering</div>
+          <h2>Satellite Tensors, Preprocessing &amp; Zero-Leakage Splits</h2>
+        </div>
+        <span class="pill pill-time">~1.5 hrs · 2 Live Labs</span>
+      </div>
+
+      <p>
+        In PyTorch, a satellite scene is a 3D numeric cube shaped <code>[C, H, W]</code> (Channels × Height × Width). Our verified STARCOP reader stacks <strong>4 channels</strong> (<code>Red 640nm</code>, <code>Green 550nm</code>, <code>Blue 460nm</code>, <code>mag1c</code>) into a <code>float32</code> tensor <code>[4, 256, 256]</code> paired with a binary <code>uint8</code> mask <code>[1, 256, 256]</code>.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">src/data/schema.py</span>
+        <span class="pill">src/data/reader_starcop.py</span>
+        <span class="pill">src/data/build_manifest.py</span>
+        <span class="pill">manifests/manifest.csv</span>
+        <span class="pill">manifests/splits.csv</span>
+      </div>
+
+      <!-- Widget 2A: Channel Stack -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #2A — 4-Channel STARCOP Tensor Inspector</h3>
+          <span class="sim-tag">Educational Simulation</span>
+        </div>
+        <div class="controls">
+          <button class="btn btn-sm btn-active" data-ch="rgb">RGB Preview</button>
+          <button class="btn btn-sm" data-ch="r">Ch 0: TOA 640nm (Red)</button>
+          <button class="btn btn-sm" data-ch="g">Ch 1: TOA 550nm (Green)</button>
+          <button class="btn btn-sm" data-ch="b">Ch 2: TOA 460nm (Blue)</button>
+          <button class="btn btn-sm" data-ch="mag1c">Ch 3: mag1c (ppm·m)</button>
+          <button class="btn btn-sm" data-ch="mask">Target: labelbinary.tif</button>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <canvas id="w2Canvas" width="360" height="210"></canvas>
+          <div class="info-box" id="w2Info">
+            <h4>RGB Composite (Surface Context)</h4>
+            <p>Shows ground roads, roofs, and facility tanks so the U-Net learns to reject reflective non-plume surfaces.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Widget 2B: Data Leakage -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #2B — Spot the Data Leakage!</h3>
+          <span class="sim-tag">Why Flight Splits Matter</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
+          An AVIRIS-NG aircraft captures multiple overlapping/adjacent tiles during one flight line (e.g., <code>ang20190923t174142</code>). Toggle between a naive random split and our flight-grouped split:
+        </p>
+        <div class="controls">
+          <button class="btn btn-sm btn-active" id="btnSplitLeak">Naive Random Split (BAD)</button>
+          <button class="btn btn-sm" id="btnSplitSafe">Flight-Grouped Split (OUR REPO)</button>
+        </div>
+        <div id="w2Flights"></div>
+        <div id="w2LeakBanner" class="callout-danger" style="margin-bottom:0;"></div>
+      </div>
+
+      <details>
+        <summary>Deep Dive: Why Resizing Masks MUST Use Nearest-Neighbor (Not Bilinear)</summary>
+        <p style="font-size:0.88rem; color:var(--muted); margin:0;">
+          When shrinking a <code>512×512</code> scene to <code>256×256</code>, continuous satellite bands use <strong>bilinear interpolation</strong> (smooth averaging). If you used bilinear interpolation on binary masks <code>{0, 1}</code>, edges would blur into fake decimals like <code>0.37</code> or <code>0.62</code>! Using <code>mode="nearest"</code> keeps every label strictly <code>0</code> or <code>1</code>. We also sanitize <code>NaN/Inf</code> pixels to <code>0.0</code> and clip <code>mag1c</code> to <code>[0, 2000] ppm·m → [0, 1]</code>.
+        </p>
+      </details>
+
+      <div class="quiz-box" data-quiz="q2">
+        <h4>Self-Check Quiz #2</h4>
+        <div class="quiz-q">
+          <p>Why does <code>src/data/build_manifest.py</code> assert zero overlap of <code>flight_id</code> between <code>train</code>, <code>val</code>, and <code>test</code>?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A) Because PyTorch crashes if two tiles come from the same date.</button>
+            <button class="quiz-opt" data-correct="true">B) To prevent spatial/terrain data leakage — ensuring the test set measures generalization to unseen flights instead of memorizing nearby tiles.</button>
+            <button class="quiz-opt" data-correct="false">C) To make the GeoTIFF files smaller on disk.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="res-list">
+        <a class="res-link" href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank" rel="noopener">NumPy Quickstart</a>
+        <a class="res-link" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener">10 Minutes to Pandas</a>
+        <a class="res-link" href="https://rasterio.readthedocs.io/en/stable/quickstart.html" target="_blank" rel="noopener">Rasterio GeoTIFF Quickstart</a>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section class="module" id="mod3">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 3 · Deep Learning Mechanics</div>
+          <h2>How Neural Networks &amp; PyTorch Actually Learn</h2>
+        </div>
+        <span class="pill pill-time">~2 hrs · 1 Live Lab</span>
+      </div>
+
+      <p>
+        A Convolutional Neural Network (CNN) slides small learnable <code>3×3</code> pattern detectors (<strong>kernels</strong>) across the 4-channel satellite image. Early layers spot edges and bright spots; deeper layers combine them into shapes like <em>"drifting gas plume downwind from a tank"</em> vs. <em>"straight paved highway."</em>
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">src/training/train_starcop.py</span>
+        <span class="pill">src/training/infer_starcop.py</span>
+        <span class="pill">src/utils/reproducibility.py</span>
+      </div>
+
+      <!-- Widget 3: Stepper + Curves -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #3 — PyTorch Training Loop &amp; Diagnosis Curves</h3>
+          <span class="sim-tag">Step-by-Step Walkthrough</span>
+        </div>
+        <div class="controls">
+          <button class="btn btn-sm btn-active" data-step="0">1. Forward Pass</button>
+          <button class="btn btn-sm" data-step="1">2. Compute Loss</button>
+          <button class="btn btn-sm" data-step="2">3. Backpropagation</button>
+          <button class="btn btn-sm" data-step="3">4. AdamW Step</button>
+        </div>
+        <div class="info-box" id="w3StepInfo" style="margin-bottom:14px;"></div>
+
+        <div class="controls">
+          <span style="font-size:0.82rem; color:var(--muted);">Diagnose Training Curves:</span>
+          <button class="btn btn-sm btn-active" data-curve="healthy">Healthy Learning</button>
+          <button class="btn btn-sm" data-curve="overfit">Overfitting</button>
+          <button class="btn btn-sm" data-curve="underfit">Underfitting</button>
+          <button class="btn btn-sm" data-curve="sanity">4-Scene Overfit Sanity Check</button>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <canvas id="w3CurveCanvas" width="400" height="200"></canvas>
+          <div class="info-box" id="w3CurveInfo"></div>
+        </div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Common Beginner Mistake:</strong> Forgetting to apply random flips/rotations identically to <em>both</em> the image and its binary mask, or forgetting <code>model.eval()</code> and <code>torch.no_grad()</code> during validation/test inference (leaving BatchNorm &amp; Dropout in training mode corrupts test predictions!).
+      </div>
+
+      <div class="quiz-box" data-quiz="q3">
+        <h4>Self-Check Quiz #3</h4>
+        <div class="quiz-q">
+          <p>Why does our Playbook require a deliberate <strong>4-scene tiny-subset overfit check</strong> (<code>--overfit-subset 4</code>) before full training?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="true">A) To prove the model, loss, labels, and gradients are wired bug-free — if a neural net cannot memorize 4 scenes, full training will silently fail.</button>
+            <button class="quiz-opt" data-correct="false">B) Because we want to publish the 4-scene training score as our final test metric.</button>
+            <button class="quiz-opt" data-correct="false">C) To reduce the size of the saved checkpoint file.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="res-list">
+        <a class="res-link" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank" rel="noopener">3Blue1Brown: Neural Networks</a>
+        <a class="res-link" href="https://pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener">PyTorch Official: Learn the Basics</a>
+        <a class="res-link" href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">Karpathy: Recipe for Training NNs</a>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section class="module" id="mod4">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 4 · Architecture &amp; Imbalance</div>
+          <h2>Semantic Segmentation, U-Net &amp; The &lt;1% Plume Problem</h2>
+        </div>
+        <span class="pill pill-time">~1.5 hrs · Clickable U-Net</span>
+      </div>
+
+      <p>
+        In STARCOP, <strong>over 99% of pixels are clean background</strong> and less than 1% are methane plumes! A lazy network that outputs <code>0</code> everywhere instantly scores 99% accuracy while catching <em>zero</em> leaks. We solve this with two weapons: a <strong>U-Net architecture</strong> and <strong>overlap/hard-pixel loss functions</strong>.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">src/models/unet.py :: CompactUNet</span>
+        <span class="pill">BCEDiceLoss</span>
+        <span class="pill">FocalDiceLoss</span>
+      </div>
+
+      <!-- Widget 4: Clickable U-Net -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #4 — Clickable <code>CompactUNet</code> Explorer</h3>
+          <span class="sim-tag">Click Any Layer</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+          Click any stage of our exact U-Net (<code>base_channels=24</code>, <code>in_channels=4</code>) to inspect tensor shapes, skip connections, and what methane features that stage learns:
+        </p>
+        <div class="unet-diagram" id="unetDiagram"></div>
+        <div class="info-box" id="unetDetail" style="margin-top:10px;"></div>
+      </div>
+
+      <details>
+        <summary>Deep Dive: Comparing BCE vs. Soft Dice vs. Focal Loss (Used in Our Repo)</summary>
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="info-box">
+            <h4>BCE + Soft Dice (<code>BCEDiceLoss</code>)</h4>
+            <p>Used in Baseline 1. Weighted BCE penalizes missed plume pixels (<code>pos_weight=5.0</code>) while Soft Dice directly maximizes <code>2·TP / (2·TP + FP + FN)</code> regardless of how huge the background is.</p>
+          </div>
+          <div class="info-box">
+            <h4>Focal + Soft Dice (<code>FocalDiceLoss</code>)</h4>
+            <p>Used in SW-CL &amp; Ablation. Multiplies BCE by <code>(1 - p_t)^γ</code> (<code>γ = 2.0</code>): easy background pixels (<code>p_t ≈ 0.99</code>) get <strong>10,000× smaller weight</strong>, forcing gradients onto faint weak-plume pixels!</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="quiz-box" data-quiz="q4">
+        <h4>Self-Check Quiz #4</h4>
+        <div class="quiz-q">
+          <p>Why are <strong>skip connections</strong> essential in a U-Net for methane plume segmentation?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A) They delete the RGB channels before the output layer.</button>
+            <button class="quiz-opt" data-correct="true">B) They copy high-resolution spatial edges from the encoder straight to the decoder so the model combines global context ("plume vs. road") with crisp pixel boundaries.</button>
+            <button class="quiz-opt" data-correct="false">C) They replace the need for a validation split.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="res-list">
+        <a class="res-link" href="https://arxiv.org/abs/1505.04597" target="_blank" rel="noopener">U-Net Paper (Ronneberger et al., 2015)</a>
+        <a class="res-link" href="https://arxiv.org/abs/1708.02002" target="_blank" rel="noopener">Focal Loss Paper (Lin et al., 2017)</a>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5 ==================== -->
+    <section class="module" id="mod5">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 5 · Research Design &amp; Novelty</div>
+          <h2>Baselines, Weak-Plume Curriculum Learning &amp; Ablations</h2>
+        </div>
+        <span class="pill pill-time">~1.5 hrs · Curriculum Scrubber</span>
+      </div>
+
+      <p>
+        Great ML research changes <strong>one controlled variable at a time</strong> on the exact same flight split, seeds (<code>42</code>, <code>123</code>), and evaluator. Here is our exact 5-step experimental ladder in <code>configs/</code>:
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Config</th><th>What Changes</th><th>Scientific Question Answered</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Physics Baseline</td><td><code>starcop_threshold_baseline.yaml</code></td><td>No DL — val-tuned <code>mag1c</code> cutoff</td><td>Does DL beat a simple matched-filter rule?</td></tr>
+          <tr><td>2. Spectral Context</td><td><code>starcop_mag1c_only_unet.yaml</code></td><td>1-ch <code>mag1c</code> vs. 4-ch <code>RGB+mag1c</code></td><td>Does adding RGB context cut false-alarm roofs/roads?</td></tr>
+          <tr><td>3. DL Baseline</td><td><code>starcop_unet_baseline.yaml</code></td><td><code>CompactUNet</code> + <code>BCEDiceLoss</code></td><td>Standard deep learning baseline (2 seeds).</td></tr>
+          <tr><td>4. Proposed (SW-CL)</td><td><code>starcop_swcl.yaml</code></td><td><code>FocalDiceLoss</code> + <strong>Easy-to-Hard Curriculum</strong></td><td>Does progressive weak-plume training boost weak-leak recall?</td></tr>
+          <tr><td>5. Ablation</td><td><code>starcop_ablation_no_curriculum.yaml</code></td><td>Same Focal-Dice &amp; weights, <strong>curriculum OFF</strong></td><td>Did the <em>curriculum schedule itself</em> help, or just the loss?</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Widget 5: Curriculum Scrubber -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #5 — Weak-Plume Curriculum Epoch Scrubber</h3>
+          <span class="sim-tag">Exact Math from curriculum.py</span>
+        </div>
+        <div class="controls">
+          <label class="slider-label">
+            <span>Training Epoch: <strong id="w5EpochVal">Epoch 1 / 25</strong></span>
+            <input type="range" id="w5Epoch" min="1" max="25" value="1" />
+          </label>
+          <button class="btn btn-sm btn-active" id="w5ModeSwcl">SW-CL (Progressive)</button>
+          <button class="btn btn-sm" id="w5ModeAbl">Ablation (Curriculum OFF)</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="k-label">Current Phase</span><span class="k-val" id="w5Phase" style="font-size:0.9rem;">—</span></div>
+          <div class="kpi"><span class="k-label">Difficulty Ceiling</span><span class="k-val" id="w5Ceil">—</span></div>
+          <div class="kpi"><span class="k-label">Weak Ramp Scale</span><span class="k-val" id="w5Ramp">—</span></div>
+        </div>
+        <div id="w5Bars"></div>
+      </div>
+
+      <div class="quiz-box" data-quiz="q5">
+        <h4>Self-Check Quiz #5</h4>
+        <div class="quiz-q">
+          <p>Why do we run <code>starcop_ablation_no_curriculum.yaml</code> (which keeps <code>FocalDiceLoss</code> and static weights, and turns OFF only the progressive schedule)?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A) Because we accidentally broke the curriculum code.</button>
+            <button class="quiz-opt" data-correct="true">B) To isolate one variable — proving scientifically whether performance gains come from the easy-to-hard curriculum order vs. just changing the loss function.</button>
+            <button class="quiz-opt" data-correct="false">C) To double the size of the test dataset.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="res-list">
+        <a class="res-link" href="https://ronan.collobert.com/pub/matos/2009_curriculum_icml.pdf" target="_blank" rel="noopener">Curriculum Learning (Bengio et al., 2009)</a>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 6 ==================== -->
+    <section class="module" id="mod6">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 6 · Evaluation &amp; Real-World Money-Saving Impact</div>
+          <h2>Metrics Playground &amp; Operational Alert-Triage Economics</h2>
+        </div>
+        <span class="pill pill-time">~1.5 hrs · 2 Live Labs</span>
+      </div>
+
+      <p>
+        Our independent evaluator (<code>src/evaluation/evaluator.py</code>) reloads saved predictions off disk and joins strictly by <code>sample_id</code> (never row order!), reporting metrics stratified by <strong>Strong</strong>, <strong>Weak</strong>, and <strong>No-Plume</strong> scenes.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">src/evaluation/metrics.py</span>
+        <span class="pill">src/evaluation/evaluator.py</span>
+        <span class="pill">src/evaluation/operational_triage.py</span>
+        <span class="pill">app/streamlit_app.py</span>
+      </div>
+
+      <!-- Widget 6: 6x6 IoU/Dice Pixel Grid -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #6 — Clickable Pixel-Grid IoU &amp; Dice Playground</h3>
+          <span class="sim-tag">Click Pixels to Paint Prediction</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+          A 6×6 satellite patch has a true 5-pixel methane plume (blue outline). Click cells to toggle your AI's predicted mask — or test presets — and watch how <strong>Accuracy tricks you</strong> while <strong>IoU &amp; Dice</strong> tell the truth!
+        </p>
+        <div class="controls">
+          <button class="btn btn-sm" data-preset="zeros">Cheat: Predict All 0s</button>
+          <button class="btn btn-sm" data-preset="perfect">Perfect Match</button>
+          <button class="btn btn-sm" data-preset="partial">Partial Hit + 2 FPs</button>
+          <button class="btn btn-sm" data-preset="fp">False-Alarm Blob</button>
+        </div>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="pixel-grid" id="w6Grid"></div>
+            <p style="font-size:0.76rem; color:var(--muted); margin-top:8px;">
+              <strong style="color:#34d399;">Green = TP</strong> · <strong style="color:#fb7185;">Red = FP</strong> · <strong style="color:#38bdf8;">Blue = FN (Missed)</strong> · Dark = TN
+            </p>
+          </div>
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi"><span class="k-label">TP / FP / FN / TN</span><span class="k-val" id="w6Counts" style="font-size:0.9rem;">—</span></div>
+              <div class="kpi" id="w6AccKpi"><span class="k-label">Accuracy (TRAP!)</span><span class="k-val" id="w6Acc">—</span></div>
+              <div class="kpi" id="w6IouKpi"><span class="k-label">IoU (Jaccard)</span><span class="k-val" id="w6Iou">—</span></div>
+              <div class="kpi" id="w6DiceKpi"><span class="k-label">Dice (Pixel F1)</span><span class="k-val" id="w6Dice">—</span></div>
+              <div class="kpi"><span class="k-label">Pixel Recall</span><span class="k-val" id="w6Rec">—</span></div>
+              <div class="kpi"><span class="k-label">Pixel FPR</span><span class="k-val" id="w6Fpr">—</span></div>
+            </div>
+            <p id="w6Note" style="font-size:0.83rem; color:var(--muted); margin:6px 0 0;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Widget 7: Operational Alert-Triage Simulator -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #7 — Industry Alert-Triage &amp; Truck-Roll Cost Simulator</h3>
+          <span class="sim-tag">Illustrative Operational Model</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+          In oil &amp; gas monitoring (EPA OOOOb / EU Methane Act), missing a leak wastes gas + triggers fines, while every false alarm wastes a field truck roll ($1,500–$5,000). Tune the sliders to see how threshold choice impacts real operational value on 20 illustrative sites:
+        </p>
+        <div class="controls">
+          <label class="slider-label">
+            <span>Alert Probability Threshold: <strong id="w7ThreshVal">0.50</strong></span>
+            <input type="range" id="w7Thresh" min="0.15" max="0.90" step="0.05" value="0.50" />
+          </label>
+          <label class="slider-label">
+            <span>False-Alarm Truck Roll Cost: <strong id="w7TruckVal">$2,500</strong></span>
+            <input type="range" id="w7Truck" min="500" max="6000" step="500" value="2500" />
+          </label>
+          <label class="slider-label">
+            <span>Strong Leak Avoided Loss: <strong id="w7StrongVal">$25,000</strong></span>
+            <input type="range" id="w7Strong" min="5000" max="50000" step="5000" value="25000" />
+          </label>
+          <label class="slider-label">
+            <span>Weak Leak Early-Fix Value: <strong id="w7WeakVal">$5,000</strong></span>
+            <input type="range" id="w7Weak" min="1000" max="15000" step="1000" value="5000" />
+          </label>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi good"><span class="k-label">Strong Leaks Caught</span><span class="k-val" id="w7StrongOut">—</span></div>
+          <div class="kpi good"><span class="k-label">Weak Leaks Caught Early</span><span class="k-val" id="w7WeakOut">—</span></div>
+          <div class="kpi warn"><span class="k-label">False Truck Rolls</span><span class="k-val" id="w7FpOut">—</span></div>
+          <div class="kpi"><span class="k-label">Dispatch Precision</span><span class="k-val" id="w7PrecOut">—</span></div>
+          <div class="kpi good"><span class="k-label">Scenario Net Value*</span><span class="k-val" id="w7NetOut">—</span></div>
+        </div>
+        <table id="w7QueueTable">
+          <thead>
+            <tr><th>Sample Site</th><th>Priority Tier</th><th>Recommended Crew Action</th><th>Max Conf</th><th>Area (px)</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box" data-quiz="q6">
+        <h4>Self-Check Quiz #6</h4>
+        <div class="quiz-q">
+          <p>Why is <strong>AUPRC</strong> (Precision-Recall AUC) preferred over <strong>AUROC</strong> or <strong>Accuracy</strong> for rare methane leaks?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="true">A) Because huge numbers of true-negative background pixels inflate Accuracy and AUROC, whereas AUPRC focuses directly on catching true leaks without flooding crews with false alarms.</button>
+            <button class="quiz-opt" data-correct="false">B) Because AUROC only works on images larger than 1024×1024.</button>
+            <button class="quiz-opt" data-correct="false">C) Because AUPRC ignores false positives.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="res-list">
+        <a class="res-link" href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener">Google ML: Precision, Recall &amp; ROC</a>
+        <a class="res-link" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener">Streamlit Get Started</a>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 7 ==================== -->
+    <section class="module" id="mod7">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 7 · Research Integrity, Readiness &amp; Role Assignment</div>
+          <h2>Honest Feasibility Gates &amp; Find Your Role</h2>
+        </div>
+        <span class="pill pill-time">~1 hr · Role Matcher + Checklist</span>
+      </div>
+
+      <p>
+        Real research teams never fabricate numbers when prerequisites are missing. Our programmatic feasibility checker (<code>src/physics/feasibility.py</code>) audits the real manifest and enforces strict <strong>GO / NO-GO</strong> gates:
+      </p>
+
+      <div class="grid-2">
+        <div class="callout-ok" style="margin:0;">
+          <strong>GO — Weak-Plume Segmentation &amp; SW-CL (STARCOP)</strong><br />
+          Verified TOA bands, <code>mag1c.tif</code>, <code>labelbinary.tif</code>, CRS, flight IDs, and plume-strength metadata are present.
+        </div>
+        <div class="callout-danger" style="margin:0;">
+          <strong>NO-GO — Wind Conditioning &amp; Flux Quantification (IME/CSF)</strong><br />
+          STARCOP scenes do <em>not</em> bundle aligned ERA5 10m wind vectors <code>(u, v)</code>. Guessing wind speed would fabricate flux rates, so <code>compute_quantification_metrics</code> stays disabled until wind data is verified.
+        </div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Non-Negotiable Team Rules:</strong> (1) Never tune hyperparameters or thresholds on <code>test</code>. (2) Always label every number as <em>team-measured</em> (with <code>run_id</code>, <code>seed</code>, <code>commit</code>), <em>literature-reported</em>, or <em>target</em>. (3) Never commit raw data or <code>.pt</code> checkpoints to Git.
+      </div>
+
+      <!-- Widget 8A: Role Matcher -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #8A — Find Your Best-Fit Project Role</h3>
+          <span class="sim-tag">6-Question Role Matcher</span>
+        </div>
+        <div id="roleQuizContainer"></div>
+        <div id="roleResultBox" class="callout-ok" style="display:none; margin-top:12px;"></div>
+      </div>
+
+      <!-- Widget 8B: Readiness Checklist -->
+      <div class="lab">
+        <div class="lab-title">
+          <h3>Interactive Lab #8B — Pre-Assignment Readiness Gate (Mandatory)</h3>
+          <span class="sim-tag">Saved Automatically</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+          Run these verification commands locally in your terminal, check off all 5 boxes, then click <strong>Copy Readiness Summary</strong> to send your Team Leader:
+        </p>
+        <div class="code-wrap">
+          <button class="btn btn-sm copy-btn" data-copy="python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && pytest -q && python -m src.training.train_toy">Copy Commands</button>
+<pre>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q
+python -m src.training.train_toy</pre>
+        </div>
+
+        <label class="check-item"><input type="checkbox" data-check="c1" /><span><strong>1. Cloned repo &amp; installed <code>.venv</code></strong> following <code>README.md</code> (no direct commits to <code>main</code>).</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c2" /><span><strong>2. Ran <code>pytest -q</code></strong> and confirmed all automated tests pass on my machine.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c3" /><span><strong>3. Ran <code>python -m src.training.train_toy</code></strong> and saw <code>config.yaml</code>, <code>seed.txt</code>, and <code>checkpoint.pt</code> created in <code>results/</code>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c4" /><span><strong>4. Completed all 6 Module Self-Check Quizzes</strong> above and played with the IoU/Leakage/Curriculum labs.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c5" /><span><strong>5. Completed the Role-Matcher Quiz</strong> above and picked my top 2 preferred roles.</span></label>
+
+        <div class="controls" style="margin-top:14px; margin-bottom:0;">
+          <input type="text" id="studentNameInput" placeholder="Enter your name (optional)" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); min-width:210px;" />
+          <button class="btn btn-primary" id="copySummaryBtn">Copy Readiness Summary for Team Leader</button>
+          <span id="copyStatus" style="font-size:0.82rem; color:var(--accent);"></span>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="q7">
+        <h4>Final Self-Check Quiz #7</h4>
+        <div class="quiz-q">
+          <p>A teammate finds a single threshold on the <code>test</code> split that raises test Dice by +4% and wants to put it on the presentation slide. What must you do?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A) Accept it immediately since the score looks better.</button>
+            <button class="quiz-opt" data-correct="true">B) Reject it — tuning on the test split leaks test information and invalidates the result. Thresholds must be tuned strictly on <code>val</code> and evaluated once on <code>test</code>.</button>
+            <button class="quiz-opt" data-correct="false">C) Average it with a literature score from the STARCOP paper.</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Searchable Glossary Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="glossaryDrawer">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3 style="margin:0;">ML &amp; Methane Glossary</h3>
+    <button class="btn btn-sm" id="closeGlossaryBtn">Close</button>
+  </div>
+  <input type="search" id="glossarySearch" placeholder="Search terms (e.g. IoU, U-Net, mag1c, leakage)..." />
+  <div id="glossaryList"></div>
+</aside>
+
+<script>
+(function () {
+  const STORAGE_KEY = "ch4_ml_roadmap_v1";
+  let state = { quizzes: {}, checks: {}, roleAnswers: {}, theme: "dark" };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") state = { ...state, ...saved };
+  } catch (_) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    updateProgressUI();
+  }
+
+  // ---------- Theme Toggle ----------
+  const themeBtn = document.getElementById("themeToggleBtn");
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeBtn.textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+  }
+  applyTheme(state.theme || "dark");
+  themeBtn.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme(state.theme);
+    saveState();
+  });
+
+  // ---------- Progress UI ----------
+  function updateProgressUI() {
+    const qIds = ["q1", "q2", "q3", "q4", "q5", "q6", "q7"];
+    const cIds = ["c1", "c2", "c3", "c4", "c5"];
+    let done = 0;
+    qIds.forEach((id) => {
+      const badge = document.getElementById("badge-" + id);
+      if (state.quizzes[id]) {
+        done++;
+        if (badge) { badge.textContent = "Done"; badge.classList.add("done"); }
+      } else if (badge) {
+        badge.textContent = id === "q7" ? "Quiz" : "Lab";
+        badge.classList.remove("done");
+      }
+    });
+    cIds.forEach((id) => { if (state.checks[id]) done++; });
+    const total = qIds.length + cIds.length;
+    const pct = Math.round((100 * done) / total);
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("xpText").textContent = `${done} / ${total} done`;
+  }
+
+  document.getElementById("resetProgressBtn").addEventListener("click", () => {
+    state = { quizzes: {}, checks: {}, roleAnswers: {}, theme: state.theme };
+    document.querySelectorAll('input[data-check]').forEach((el) => { el.checked = false; });
+    document.querySelectorAll(".quiz-opt").forEach((el) => { el.classList.remove("correct", "wrong"); });
+    document.querySelectorAll(".quiz-fb").forEach((el) => { el.textContent = ""; });
+    renderRoleQuiz();
+    saveState();
+  });
+
+  // ---------- Scroll Spy ----------
+  const sections = document.querySelectorAll("section.module");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-20% 0px -65% 0px" });
+  sections.forEach((s) => io.observe(s));
+
+  // ---------- Widget 1: Beat the Threshold ----------
+  const w1Canvas = document.getElementById("w1Canvas");
+  const w1Ctx = w1Canvas.getContext("2d");
+  const w1Slider = document.getElementById("w1Thresh");
+
+  function drawW1() {
+    const t = Number(w1Slider.value);
+    document.getElementById("w1ThreshVal").textContent = `${t} ppm·m`;
+    const w = w1Canvas.width, h = w1Canvas.height;
+    w1Ctx.fillStyle = "#0b1324";
+    w1Ctx.fillRect(0, 0, w, h);
+
+    // Subtle terrain grid & highway
+    w1Ctx.strokeStyle = "rgba(148,163,184,0.12)";
+    for (let x = 0; x < w; x += 24) { w1Ctx.beginPath(); w1Ctx.moveTo(x, 0); w1Ctx.lineTo(x, h); w1Ctx.stroke(); }
+    w1Ctx.fillStyle = "#1e293b";
+    w1Ctx.fillRect(0, 175, w, 18);
+    w1Ctx.fillStyle = "#64748b";
+    w1Ctx.font = "11px sans-serif";
+    w1Ctx.fillText("Highway (surface clutter)", 12, 188);
+
+    // Strong Plume (peak 1050)
+    const g1 = w1Ctx.createRadialGradient(95, 78, 6, 115, 86, 56);
+    g1.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+    g1.addColorStop(0.55, "rgba(245, 158, 11, 0.55)");
+    g1.addColorStop(1, "rgba(245, 158, 11, 0)");
+    w1Ctx.fillStyle = g1;
+    w1Ctx.beginPath(); w1Ctx.ellipse(105, 82, 54, 28, 0.25, 0, Math.PI * 2); w1Ctx.fill();
+
+    // Weak Plume (peak 360)
+    const g2 = w1Ctx.createRadialGradient(280, 125, 4, 290, 128, 36);
+    g2.addColorStop(0, "rgba(245, 158, 11, 0.55)");
+    g2.addColorStop(1, "rgba(245, 158, 11, 0)");
+    w1Ctx.fillStyle = g2;
+    w1Ctx.beginPath(); w1Ctx.ellipse(285, 126, 36, 18, -0.2, 0, Math.PI * 2); w1Ctx.fill();
+
+    // Shiny Metallic Rooftop Decoy (mag1c artifact = 680)
+    w1Ctx.fillStyle = "#94a3b8";
+    w1Ctx.fillRect(235, 34, 52, 26);
+
+    const strongHit = 1050 >= t;
+    const weakHit = 360 >= t;
+    const roofFp = 680 >= t;
+
+    // Detection outlines
+    if (strongHit) {
+      w1Ctx.strokeStyle = "#10b981"; w1Ctx.lineWidth = 2.5;
+      w1Ctx.strokeRect(52, 50, 110, 64);
+    }
+    if (weakHit) {
+      w1Ctx.strokeStyle = "#10b981"; w1Ctx.lineWidth = 2.5;
+      w1Ctx.strokeRect(246, 104, 78, 44);
+    }
+    if (roofFp) {
+      w1Ctx.strokeStyle = "#f43f5e"; w1Ctx.lineWidth = 2.5;
+      w1Ctx.strokeRect(231, 30, 60, 34);
+    }
+
+    w1Ctx.fillStyle = "#e2e8f0";
+    w1Ctx.fillText("Strong Plume (1050)", 48, 44);
+    w1Ctx.fillText("Shiny Roof (680)", 225, 24);
+    w1Ctx.fillText("Weak Leak (360)", 246, 162);
+
+    const setKpi = (id, text, cls) => {
+      const el = document.getElementById(id);
+      el.className = "kpi " + cls;
+      el.querySelector(".k-val").textContent = text;
+    };
+    setKpi("w1StrongKpi", strongHit ? "CAUGHT" : "MISSED", strongHit ? "good" : "bad");
+    setKpi("w1WeakKpi", weakHit ? "CAUGHT" : "MISSED", weakHit ? "good" : "bad");
+    setKpi("w1RoofKpi", roofFp ? "FALSE ALARM!" : "IGNORED", roofFp ? "bad" : "good");
+
+    const v = document.getElementById("w1Verdict");
+    if (weakHit && roofFp) {
+      v.innerHTML = "<strong>Tradeoff exposed!</strong> Low threshold catches the weak leak, but triggers a <strong>$2,500 false-alarm truck roll</strong> on the shiny metallic roof.";
+    } else if (!weakHit && !roofFp && strongHit) {
+      v.innerHTML = "<strong>Tradeoff exposed!</strong> High threshold avoids the shiny roof, but <strong>misses the early weak leak</strong> completely. A U-Net solves this by seeing both RGB rooftop shape AND plume morphology!";
+    } else if (!strongHit) {
+      v.innerHTML = "Threshold is too high — you missed even the giant super-emitter!";
+    } else {
+      v.innerHTML = "Medium threshold still gets fooled by the shiny rooftop artifact (680 ppm·m) while missing the weak leak (360 ppm·m).";
+    }
+  }
+  w1Slider.addEventListener("input", drawW1);
+  drawW1();
+
+  // ---------- Widget 2A: 4-Channel Inspector ----------
+  const w2Canvas = document.getElementById("w2Canvas");
+  const w2Ctx = w2Canvas.getContext("2d");
+  const chMeta = {
+    rgb: ["RGB Composite (Surface Context)", "Combines TOA 640nm (R), 550nm (G), and 460nm (B). Methane is invisible here — but roads, rooftops, and storage tanks are crystal clear, helping the U-Net suppress false positives."],
+    r: ["Channel 0 — TOA_AVIRIS_640nm (Red)", "Normalized float32 in [0, 1]. Highlights soil brightness, industrial roofs, and bright surface reflectors that frequently confuse matched-filter algorithms."],
+    g: ["Channel 1 — TOA_AVIRIS_550nm (Green)", "Normalized float32 in [0, 1]. Captures vegetation vs. barren terrain contrast."],
+    b: ["Channel 2 — TOA_AVIRIS_460nm (Blue)", "Normalized float32 in [0, 1]. Sensitive to atmospheric haze and bright metallic structures."],
+    mag1c: ["Channel 3 — mag1c.tif Enhancement Map", "Clipped to [0, 2000] ppm·m and scaled to [0, 1] (NaNs sanitized to 0). Bright plume core appears downwind of the source tank, alongside minor rooftop noise."],
+    mask: ["Target Label — labelbinary.tif (uint8)", "Binary ground truth strictly in {0, 1} of shape [1, 256, 256], resized with nearest-neighbor interpolation so edges stay sharp."]
+  };
+
+  function drawW2(ch) {
+    const w = w2Canvas.width, h = w2Canvas.height;
+    w2Ctx.clearRect(0, 0, w, h);
+    if (ch === "rgb") {
+      w2Ctx.fillStyle = "#5c4d3c"; w2Ctx.fillRect(0, 0, w, h);
+      w2Ctx.fillStyle = "#48593c"; w2Ctx.fillRect(0, 0, 150, h);
+      w2Ctx.fillStyle = "#64748b"; w2Ctx.fillRect(0, 152, w, 16);
+      w2Ctx.fillStyle = "#cbd5e1"; w2Ctx.fillRect(220, 42, 48, 28);
+      w2Ctx.fillStyle = "#e2e8f0"; w2Ctx.beginPath(); w2Ctx.arc(90, 95, 14, 0, Math.PI * 2); w2Ctx.fill();
+    } else if (ch === "r" || ch === "g" || ch === "b") {
+      const tint = ch === "r" ? "#7f1d1d" : ch === "g" ? "#14532d" : "#1e3a8a";
+      w2Ctx.fillStyle = tint; w2Ctx.fillRect(0, 0, w, h);
+      w2Ctx.fillStyle = "rgba(255,255,255,0.22)"; w2Ctx.fillRect(0, 152, w, 16);
+      w2Ctx.fillStyle = "rgba(255,255,255,0.65)"; w2Ctx.fillRect(220, 42, 48, 28);
+      w2Ctx.beginPath(); w2Ctx.arc(90, 95, 14, 0, Math.PI * 2); w2Ctx.fill();
+    } else if (ch === "mag1c") {
+      w2Ctx.fillStyle = "#09071a"; w2Ctx.fillRect(0, 0, w, h);
+      const grad = w2Ctx.createRadialGradient(112, 95, 5, 145, 88, 72);
+      grad.addColorStop(0, "#fef08a");
+      grad.addColorStop(0.45, "#f97316");
+      grad.addColorStop(0.85, "#7e22ce");
+      grad.addColorStop(1, "rgba(9,7,26,0)");
+      w2Ctx.fillStyle = grad;
+      w2Ctx.beginPath(); w2Ctx.ellipse(142, 90, 68, 26, -0.15, 0, Math.PI * 2); w2Ctx.fill();
+      w2Ctx.fillStyle = "rgba(249,115,22,0.45)"; w2Ctx.fillRect(220, 42, 48, 28);
+    } else {
+      w2Ctx.fillStyle = "#020617"; w2Ctx.fillRect(0, 0, w, h);
+      w2Ctx.fillStyle = "#10b981";
+      w2Ctx.beginPath(); w2Ctx.ellipse(140, 90, 56, 20, -0.15, 0, Math.PI * 2); w2Ctx.fill();
+    }
+    document.getElementById("w2Info").innerHTML = `<h4>${chMeta[ch][0]}</h4><p>${chMeta[ch][1]}</p>`;
+  }
+  document.querySelectorAll("[data-ch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-ch]").forEach((b) => b.classList.remove("btn-active"));
+      btn.classList.add("btn-active");
+      drawW2(btn.dataset.ch);
+    });
+  });
+  drawW2("rgb");
+
+  // ---------- Widget 2B: Data Leakage ----------
+  const flights = [
+    { id: "ang20190920t10", leak: ["train", "test", "train", "val", "train"], safe: ["train", "train", "train", "train", "train"] },
+    { id: "ang20190921t14", leak: ["val", "train", "test", "train", "train"], safe: ["train", "train", "train", "train", "train"] },
+    { id: "ang20190923t17", leak: ["train", "train", "val", "train", "test"], safe: ["val", "val", "val", "val", "val"] },
+    { id: "ang20190925t11", leak: ["test", "train", "train", "val", "train"], safe: ["test", "test", "test", "test", "test"] }
+  ];
+  function renderFlights(mode) {
+    const container = document.getElementById("w2Flights");
+    container.innerHTML = flights.map((f) => {
+      const arr = mode === "leak" ? f.leak : f.safe;
+      return `<div class="flight-strip"><code>${f.id}</code>${arr.map((s, i) => `<span class="tile-chip split-${s}">Tile ${i+1}: ${s.toUpperCase()}</span>`).join("")}</div>`;
+    }).join("");
+    const banner = document.getElementById("w2LeakBanner");
+    if (mode === "leak") {
+      banner.className = "callout-danger";
+      banner.innerHTML = "<strong>DATA LEAKAGE DETECTED!</strong> Every single flight appears in both TRAIN and TEST. Adjacent tiles share identical background soil, lighting, and sensor striping — artificially inflating test Dice!";
+    } else {
+      banner.className = "callout-ok";
+      banner.innerHTML = "<strong>ZERO FLIGHT LEAKAGE VERIFIED!</strong> Each flight line lives strictly inside one split (<code>train_flights ∩ test_flights = ∅</code>), enforced programmatically in <code>src/data/build_manifest.py</code>.";
+    }
+  }
+  document.getElementById("btnSplitLeak").addEventListener("click", (e) => {
+    e.target.classList.add("btn-active"); document.getElementById("btnSplitSafe").classList.remove("btn-active");
+    renderFlights("leak");
+  });
+  document.getElementById("btnSplitSafe").addEventListener("click", (e) => {
+    e.target.classList.add("btn-active"); document.getElementById("btnSplitLeak").classList.remove("btn-active");
+    renderFlights("safe");
+  });
+  renderFlights("leak");
+
+  // ---------- Widget 3: Training Loop & Curves ----------
+  const stepDescriptions = [
+    ["1. Forward Pass — <code>logits = model(images)</code>", "A batch of 8 STARCOP images <code>[8, 4, 256, 256]</code> flows through <code>CompactUNet</code> on Apple M4 MPS (or CPU), outputting raw pixel scores (logits) <code>[8, 1, 256, 256]</code>. Passing through <code>sigmoid(logits)</code> turns scores into probabilities in <code>[0, 1]</code>."],
+    ["2. Compute Loss — <code>loss = criterion(logits, masks)</code>", "Compares predicted probabilities pixel-by-pixel against <code>labelbinary.tif</code> using <code>BCEDiceLoss</code> or <code>FocalDiceLoss</code>. Lower loss = closer match to the true methane plume."],
+    ["3. Backpropagation — <code>loss.backward()</code>", "PyTorch automatically applies the chain rule backwards through every U-Net convolution to compute each weight's gradient: <em>which direction should this weight nudge to shrink the error?</em> We apply gradient clipping (<code>max_norm=2.0</code>) to prevent spikes."],
+    ["4. Optimizer Step — <code>optimizer.step()</code>", "<code>AdamW</code> updates all trainable parameters using learning rate <code>1e-3</code> (smoothly decayed via <code>CosineAnnealingLR</code>). We evaluate on <code>val</code> every epoch and save <code>checkpoint_best.pt</code> strictly by validation micro-Dice."]
+  ];
+  function showStep(idx) {
+    document.getElementById("w3StepInfo").innerHTML = `<h4>${stepDescriptions[idx][0]}</h4><p>${stepDescriptions[idx][1]}</p>`;
+  }
+  document.querySelectorAll("[data-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-step]").forEach((b) => b.classList.remove("btn-active"));
+      btn.classList.add("btn-active");
+      showStep(Number(btn.dataset.step));
+    });
+  });
+  showStep(0);
+
+  const w3Canvas = document.getElementById("w3CurveCanvas");
+  const w3Ctx = w3Canvas.getContext("2d");
+  const curveModes = {
+    healthy: {
+      title: "Healthy Generalization",
+      desc: "Both train loss (cyan) and validation loss (amber) decrease smoothly together and plateau cleanly. Best checkpoint is saved near the validation minimum.",
+      train: [0.88, 0.72, 0.58, 0.46, 0.37, 0.31, 0.27, 0.24, 0.22, 0.20],
+      val:   [0.86, 0.74, 0.61, 0.50, 0.42, 0.37, 0.34, 0.33, 0.32, 0.32]
+    },
+    overfit: {
+      title: "Overfitting (Memorizing Train Terrain)",
+      desc: "Train loss plunges near 0 while validation loss bends UPWARD. Fix: stronger flips/rotations augmentation, Dropout2d, weight decay, or early checkpoint selection.",
+      train: [0.88, 0.68, 0.50, 0.34, 0.22, 0.14, 0.09, 0.05, 0.03, 0.02],
+      val:   [0.86, 0.72, 0.58, 0.52, 0.54, 0.61, 0.69, 0.77, 0.84, 0.90]
+    },
+    underfit: {
+      title: "Underfitting (Not Learning Enough)",
+      desc: "Both train and validation loss stay flat and high. Usually caused by a bad learning rate, broken input normalization, or mismatched channel scaling.",
+      train: [0.90, 0.88, 0.87, 0.85, 0.84, 0.83, 0.83, 0.82, 0.82, 0.82],
+      val:   [0.91, 0.89, 0.88, 0.87, 0.87, 0.86, 0.86, 0.86, 0.86, 0.86]
+    },
+    sanity: {
+      title: "Deliberate 4-Scene Overfit Sanity Check",
+      desc: "Before full training, we intentionally train on just 4 scenes with augmentation OFF (--overfit-subset 4). Loss MUST crash near 0 — proving gradients, shapes, and masks have zero silent bugs!",
+      train: [0.92, 0.75, 0.54, 0.35, 0.20, 0.11, 0.06, 0.03, 0.015, 0.008],
+      val:   [0.92, 0.75, 0.54, 0.35, 0.20, 0.11, 0.06, 0.03, 0.015, 0.008]
+    }
+  };
+  function drawW3Curve(mode) {
+    const d = curveModes[mode];
+    const w = w3Canvas.width, h = w3Canvas.height, pad = 28;
+    w3Ctx.fillStyle = "#0a1020"; w3Ctx.fillRect(0, 0, w, h);
+    w3Ctx.strokeStyle = "rgba(148,163,184,0.2)";
+    w3Ctx.beginPath(); w3Ctx.moveTo(pad, pad); w3Ctx.lineTo(pad, h - pad); w3Ctx.lineTo(w - 14, h - pad); w3Ctx.stroke();
+
+    const plotLine = (arr, color, dashed) => {
+      w3Ctx.save();
+      w3Ctx.strokeStyle = color; w3Ctx.lineWidth = 2.6;
+      if (dashed) w3Ctx.setLineDash([6, 4]);
+      w3Ctx.beginPath();
+      arr.forEach((v, i) => {
+        const x = pad + (i / (arr.length - 1)) * (w - pad - 20);
+        const y = (h - pad) - v * (h - 2 * pad);
+        if (i === 0) w3Ctx.moveTo(x, y); else w3Ctx.lineTo(x, y);
+      });
+      w3Ctx.stroke();
+      w3Ctx.restore();
+    };
+    plotLine(d.train, "#38bdf8", false);
+    plotLine(d.val, "#f59e0b", true);
+
+    w3Ctx.fillStyle = "#38bdf8"; w3Ctx.font = "11px sans-serif"; w3Ctx.fillText("— Train Loss", w - 165, 18);
+    w3Ctx.fillStyle = "#f59e0b"; w3Ctx.fillText("-- Val Loss", w - 82, 18);
+    w3Ctx.fillStyle = "#94a3b8"; w3Ctx.fillText("Epochs →", w / 2 - 20, h - 8);
+    document.getElementById("w3CurveInfo").innerHTML = `<h4>${d.title}</h4><p>${d.desc}</p>`;
+  }
+  document.querySelectorAll("[data-curve]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-curve]").forEach((b) => b.classList.remove("btn-active"));
+      btn.classList.add("btn-active");
+      drawW3Curve(btn.dataset.curve);
+    });
+  });
+  drawW3Curve("healthy");
+
+  // ---------- Widget 4: Clickable U-Net ----------
+  const unetNodes = [
+    { id: "in", label: "Input", shape: "4×256²", h: 120, title: "Input Tensor [B, 4, 256, 256]", desc: "Stacked normalized AVIRIS-NG channels: Red (640nm), Green (550nm), Blue (460nm), and mag1c enhancement map." },
+    { id: "e1", label: "Enc 1", shape: "24×256²", h: 108, title: "Encoder Stage 1 — DoubleConv(4 → 24)", desc: "Extracts fine-grained local gradients, bright pixels, and sharp rooftop/road edges at full 256×256 resolution. Sends Skip #1 to Dec 1." },
+    { id: "e2", label: "Enc 2", shape: "48×128²", h: 92, title: "Encoder Stage 2 — MaxPool + DoubleConv(24 → 48)", desc: "Halves spatial size to 128×128, doubling receptive field to spot plume tails and facility footprints. Sends Skip #2 to Dec 2." },
+    { id: "e3", label: "Enc 3", shape: "96×64²", h: 76, title: "Encoder Stage 3 — MaxPool + DoubleConv(48 → 96, Dropout 0.1)", desc: "Captures broad dispersion shape (directional tapered plume vs. straight highway). Sends Skip #3 to Dec 3." },
+    { id: "bn", label: "Bottleneck", shape: "192×32²", h: 60, title: "Bottleneck — MaxPool + DoubleConv(96 → 192, Dropout 0.1)", desc: "Deepest semantic summary at 32×32. Decides globally whether methane-like anomalies match real industrial plumes or surface artifacts." },
+    { id: "d3", label: "Dec 3", shape: "96×64²", h: 76, title: "Decoder Stage 3 — ConvTranspose2d + Concat(Skip #3) → 96", desc: "Upsamples bottleneck back to 64×64 and fuses high-res features from Enc 3 via skip connection." },
+    { id: "d2", label: "Dec 2", shape: "48×128²", h: 92, title: "Decoder Stage 2 — ConvTranspose2d + Concat(Skip #2) → 48", desc: "Upsamples to 128×128 and fuses Enc 2 features to sharpen plume dispersion boundaries." },
+    { id: "d1", label: "Dec 1", shape: "24×256²", h: 108, title: "Decoder Stage 1 — ConvTranspose2d + Concat(Skip #1) → 24", desc: "Restores full 256×256 resolution using Skip #1 so thin weak-plume streaks aren't blurred away." },
+    { id: "out", label: "Head", shape: "1×256²", h: 120, title: "1×1 Conv Output Head → Logits [B, 1, 256, 256]", desc: "Maps 24 channels to 1 per-pixel logit. Applying sigmoid(logits) >= 0.5 yields the final binary methane plume mask!" }
+  ];
+  const unetDiag = document.getElementById("unetDiagram");
+  function selectUnet(id) {
+    const node = unetNodes.find((n) => n.id === id) || unetNodes[0];
+    document.querySelectorAll(".unet-node").forEach((el) => el.classList.toggle("selected", el.dataset.uid === node.id));
+    document.getElementById("unetDetail").innerHTML = `<h4>${node.title}</h4><p>${node.desc}</p>`;
+  }
+  unetDiag.innerHTML = unetNodes.map((n) => `<div class="unet-node" data-uid="${n.id}" style="min-height:${n.h}px;"><strong>${n.label}</strong><span>${n.shape}</span></div>`).join("");
+  unetDiag.querySelectorAll(".unet-node").forEach((el) => el.addEventListener("click", () => selectUnet(el.dataset.uid)));
+  selectUnet("bn");
+
+  // ---------- Widget 5: Curriculum Scrubber ----------
+  let w5Enabled = true;
+  const w5Slider = document.getElementById("w5Epoch");
+  function renderW5() {
+    const epoch = Number(w5Slider.value); // 1..25
+    const total = 25;
+    const progress = epoch / total;
+    const warmup = 0.30;
+    const weakW = 2.2, strongW = 1.0, bgW = 0.8, minWarm = 0.05;
+    let phase, ceil, ramp;
+
+    if (!w5Enabled) {
+      phase = "Static Ablation (No Curriculum)";
+      ceil = 1.0;
+      ramp = 1.0;
+    } else if (progress <= warmup) {
+      phase = "Phase 1: Strong Warmup";
+      ceil = 0.35;
+      ramp = 0.0;
+    } else {
+      phase = "Phase 2: Weak Ramp";
+      ramp = Math.min(1.0, (progress - warmup) / (1.0 - warmup));
+      ceil = 0.35 + 0.65 * ramp;
+    }
+
+    document.getElementById("w5EpochVal").textContent = `Epoch ${epoch} / ${total}`;
+    document.getElementById("w5Phase").textContent = phase;
+    document.getElementById("w5Ceil").textContent = ceil.toFixed(2);
+    document.getElementById("w5Ramp").textContent = Math.round(ramp * 100) + "%";
+
+    const calcWeak = (diff) => {
+      if (!w5Enabled) return weakW;
+      if (diff <= ceil) return weakW * (minWarm + (1.0 - minWarm) * ramp);
+      return minWarm * 0.25;
+    };
+    const items = [
+      { name: "Strong Plume (diff=0.10)", val: strongW, color: "#10b981" },
+      { name: "Clean Background (diff=0.00)", val: bgW, color: "#64748b" },
+      { name: "Moderate Weak Plume (0.50)", val: calcWeak(0.50), color: "#38bdf8" },
+      { name: "Ultra-Faint Weak Plume (0.90)", val: calcWeak(0.90), color: "#f59e0b" }
+    ];
+    document.getElementById("w5Bars").innerHTML = items.map((it) => `
+      <div class="bar-row">
+        <span>${it.name}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (it.val / 2.4) * 100)}%; background:${it.color};"></div></div>
+        <strong>${it.val.toFixed(2)}×</strong>
+      </div>
+    `).join("");
+  }
+  w5Slider.addEventListener("input", renderW5);
+  document.getElementById("w5ModeSwcl").addEventListener("click", (e) => {
+    w5Enabled = true; e.target.classList.add("btn-active");
+    document.getElementById("w5ModeAbl").classList.remove("btn-active");
+    renderW5();
+  });
+  document.getElementById("w5ModeAbl").addEventListener("click", (e) => {
+    w5Enabled = false; e.target.classList.add("btn-active");
+    document.getElementById("w5ModeSwcl").classList.remove("btn-active");
+    renderW5();
+  });
+  renderW5();
+
+  // ---------- Widget 6: 6x6 Pixel-Grid IoU/Dice ----------
+  const gtGrid = [
+    0,0,0,0,0,0,
+    0,0,1,1,0,0,
+    0,0,1,1,1,0,
+    0,0,0,0,0,0,
+    0,0,0,0,0,0,
+    0,0,0,0,0,0
+  ];
+  let predGrid = gtGrid.slice();
+  const w6El = document.getElementById("w6Grid");
+
+  function renderW6() {
+    let tp = 0, fp = 0, fn = 0, tn = 0;
+    w6El.innerHTML = "";
+    gtGrid.forEach((gt, i) => {
+      const pr = predGrid[i];
+      let cls = "px-tn", lbl = "TN";
+      if (gt === 1 && pr === 1) { tp++; cls = "px-tp"; lbl = "TP"; }
+      else if (gt === 0 && pr === 1) { fp++; cls = "px-fp"; lbl = "FP"; }
+      else if (gt === 1 && pr === 0) { fn++; cls = "px-fn"; lbl = "FN"; }
+      else { tn++; }
+      const cell = document.createElement("div");
+      cell.className = "px-cell " + cls;
+      cell.textContent = lbl;
+      cell.title = `Pixel ${i}: GT=${gt}, Pred=${pr} (click to toggle)`;
+      cell.addEventListener("click", () => { predGrid[i] = predGrid[i] ? 0 : 1; renderW6(); });
+      w6El.appendChild(cell);
+    });
+
+    const total = tp + fp + fn + tn;
+    const acc = (tp + tn) / total;
+    const union = tp + fp + fn;
+    const iou = union === 0 ? 1 : tp / union;
+    const dice = (2 * tp + fp + fn) === 0 ? 1 : (2 * tp) / (2 * tp + fp + fn);
+    const rec = (tp + fn) === 0 ? 1 : tp / (tp + fn);
+    const fpr = (fp + tn) === 0 ? 0 : fp / (fp + tn);
+
+    document.getElementById("w6Counts").textContent = `${tp} / ${fp} / ${fn} / ${tn}`;
+    document.getElementById("w6Acc").textContent = (acc * 100).toFixed(1) + "%";
+    document.getElementById("w6Iou").textContent = iou.toFixed(3);
+    document.getElementById("w6Dice").textContent = dice.toFixed(3);
+    document.getElementById("w6Rec").textContent = (rec * 100).toFixed(1) + "%";
+    document.getElementById("w6Fpr").textContent = (fpr * 100).toFixed(1) + "%";
+
+    document.getElementById("w6AccKpi").className = "kpi " + (tp === 0 ? "warn" : "good");
+    document.getElementById("w6IouKpi").className = "kpi " + (iou >= 0.7 ? "good" : iou >= 0.35 ? "warn" : "bad");
+    document.getElementById("w6DiceKpi").className = "kpi " + (dice >= 0.75 ? "good" : dice >= 0.45 ? "warn" : "bad");
+
+    const note = document.getElementById("w6Note");
+    if (tp === 0 && fp === 0) {
+      note.innerHTML = "<strong>See the Accuracy Trap?!</strong> Predicting all zeros gets <strong>86.1% Accuracy</strong> (and 99.3% on real STARCOP!) while IoU = <strong>0.000</strong> and Dice = <strong>0.000</strong>!";
+    } else if (iou === 1) {
+      note.innerHTML = "<strong>Exact Match!</strong> IoU = 1.000, Dice = 1.000, FPR = 0.0%. Now try clicking background pixels to see how false alarms hurt IoU.";
+    } else {
+      note.innerHTML = "Notice that <strong>Dice</strong> is always ≥ <strong>IoU</strong> (<code>Dice = 2·IoU / (1 + IoU)</code>). Both punish false alarms (FP) AND missed plumes (FN).";
+    }
+  }
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.dataset.preset;
+      if (p === "zeros") predGrid = new Array(36).fill(0);
+      else if (p === "perfect") predGrid = gtGrid.slice();
+      else if (p === "partial") predGrid = [0,0,0,0,0,0, 0,0,1,1,0,0, 0,0,1,0,0,0, 0,0,0,0,1,1, 0,0,0,0,0,0, 0,0,0,0,0,0];
+      else if (p === "fp") predGrid = [1,1,0,0,0,0, 1,1,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,1,1,0, 0,0,0,1,1,0];
+      renderW6();
+    });
+  });
+  renderW6();
+
+  // ---------- Widget 7: Operational Triage Simulator ----------
+  const simSites = [
+    { id: "Site_Permian_01", truth: "strong", conf: 0.94, px: 340 },
+    { id: "Site_Permian_02", truth: "strong", conf: 0.88, px: 220 },
+    { id: "Site_Permian_03", truth: "strong", conf: 0.81, px: 185 },
+    { id: "Site_Permian_04", truth: "strong", conf: 0.72, px: 130 },
+    { id: "Site_Basin_05",   truth: "weak",   conf: 0.76, px: 64 },
+    { id: "Site_Basin_06",   truth: "weak",   conf: 0.64, px: 42 },
+    { id: "Site_Basin_07",   truth: "weak",   conf: 0.54, px: 31 },
+    { id: "Site_Basin_08",   truth: "weak",   conf: 0.43, px: 22 },
+    { id: "Site_Basin_09",   truth: "weak",   conf: 0.31, px: 18 },
+    { id: "Site_Basin_10",   truth: "weak",   conf: 0.22, px: 12 },
+    { id: "Site_Clean_11",   truth: "no_plume", conf: 0.58, px: 28 },
+    { id: "Site_Clean_12",   truth: "no_plume", conf: 0.46, px: 24 },
+    { id: "Site_Clean_13",   truth: "no_plume", conf: 0.37, px: 19 },
+    { id: "Site_Clean_14",   truth: "no_plume", conf: 0.29, px: 21 },
+    { id: "Site_Clean_15",   truth: "no_plume", conf: 0.24, px: 16 },
+    { id: "Site_Clean_16",   truth: "no_plume", conf: 0.17, px: 15 },
+    { id: "Site_Clean_17",   truth: "no_plume", conf: 0.11, px: 4 },
+    { id: "Site_Clean_18",   truth: "no_plume", conf: 0.08, px: 2 },
+    { id: "Site_Clean_19",   truth: "no_plume", conf: 0.06, px: 0 },
+    { id: "Site_Clean_20",   truth: "no_plume", conf: 0.04, px: 0 }
+  ];
+
+  function renderW7() {
+    const th = Number(document.getElementById("w7Thresh").value);
+    const truck = Number(document.getElementById("w7Truck").value);
+    const strongV = Number(document.getElementById("w7Strong").value);
+    const weakV = Number(document.getElementById("w7Weak").value);
+
+    document.getElementById("w7ThreshVal").textContent = th.toFixed(2);
+    document.getElementById("w7TruckVal").textContent = "$" + truck.toLocaleString();
+    document.getElementById("w7StrongVal").textContent = "$" + strongV.toLocaleString();
+    document.getElementById("w7WeakVal").textContent = "$" + weakV.toLocaleString();
+
+    let sTot = 0, sHit = 0, wTot = 0, wHit = 0, cTot = 0, fp = 0, alerts = 0, trueA = 0;
+    const queue = [];
+    simSites.forEach((s) => {
+      const alerted = s.conf >= th && s.px >= 15;
+      if (alerted) { alerts++; if (s.truth !== "no_plume") trueA++; }
+      if (s.truth === "strong") { sTot++; if (alerted) sHit++; }
+      else if (s.truth === "weak") { wTot++; if (alerted) wHit++; }
+      else { cTot++; if (alerted) fp++; }
+
+      let tier = "CLEAR", action = "No action required";
+      if (alerted && s.px >= 120 && s.conf >= Math.max(th, 0.75)) {
+        tier = "CRITICAL"; action = "Immediate field crew dispatch & shut-in check";
+      } else if (alerted) {
+        tier = "ELEVATED"; action = "Schedule OGI inspection (early/weak leak)";
+      } else if (s.conf >= th * 0.75 && s.px >= 5) {
+        tier = "MONITOR"; action = "Watch next overpass (no truck roll)";
+      }
+      queue.push({ ...s, tier, action });
+    });
+
+    const net = sHit * strongV + wHit * weakV - fp * truck;
+    const prec = alerts > 0 ? (100 * trueA) / alerts : 100;
+    document.getElementById("w7StrongOut").textContent = `${sHit}/${sTot} (${Math.round(100 * sHit / sTot)}%)`;
+    document.getElementById("w7WeakOut").textContent = `${wHit}/${wTot} (${Math.round(100 * wHit / wTot)}%)`;
+    document.getElementById("w7FpOut").textContent = `${fp}/${cTot} (${Math.round(100 * fp / cTot)}%)`;
+    document.getElementById("w7PrecOut").textContent = prec.toFixed(0) + "%";
+    document.getElementById("w7NetOut").textContent = (net >= 0 ? "$" : "-$") + Math.abs(net).toLocaleString();
+
+    const rank = { CRITICAL: 0, ELEVATED: 1, MONITOR: 2, CLEAR: 3 };
+    queue.sort((a, b) => rank[a.tier] - rank[b.tier] || b.conf - a.conf);
+    document.querySelector("#w7QueueTable tbody").innerHTML = queue.slice(0, 8).map((q) => `
+      <tr>
+        <td><code>${q.id}</code></td>
+        <td><span class="tier-badge tier-${q.tier}">${q.tier}</span></td>
+        <td>${q.action}</td>
+        <td>${q.conf.toFixed(2)}</td>
+        <td>${q.px}</td>
+      </tr>
+    `).join("");
+  }
+  ["w7Thresh", "w7Truck", "w7Strong", "w7Weak"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", renderW7);
+  });
+  renderW7();
+
+  // ---------- Self-Check Quizzes ----------
+  document.querySelectorAll(".quiz-box").forEach((box) => {
+    const qid = box.dataset.quiz;
+    const fb = box.querySelector(".quiz-fb");
+    const opts = box.querySelectorAll(".quiz-opt");
+    if (state.quizzes[qid]) {
+      opts.forEach((o) => { if (o.dataset.correct === "true") o.classList.add("correct"); });
+      fb.textContent = "Completed! Great grasp of this module.";
+    }
+    opts.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        opts.forEach((o) => o.classList.remove("correct", "wrong"));
+        if (opt.dataset.correct === "true") {
+          opt.classList.add("correct");
+          fb.style.color = "var(--accent)";
+          fb.textContent = "Correct! Module check recorded.";
+          state.quizzes[qid] = true;
+          saveState();
+        } else {
+          opt.classList.add("wrong");
+          fb.style.color = "var(--danger)";
+          fb.textContent = "Not quite — re-read the lab above and try another option!";
+        }
+      });
+    });
+  });
+
+  // ---------- Widget 8A: Role Matcher ----------
+  const roleQuestions = [
+    { q: "1. Which part of an ML project sounds most exciting to you?", opts: [
+      { t: "Inspecting real satellite GeoTIFFs, geospatial coordinates, and fixing messy data", r: "m1" },
+      { t: "Building & training PyTorch neural networks and watching loss drop on GPU", r: "m2" },
+      { t: "Designing clever training tricks (curriculum learning, ablations) to beat the baseline", r: "m3" },
+      { t: "Building evaluation dashboards, error galleries, and operational cost-triage tools", r: "m4" }
+    ]},
+    { q: "2. When a model makes a bad prediction, what is your FIRST instinct?", opts: [
+      { t: "Check if input bands had NaNs, misaligned masks, or split leakage", r: "m1" },
+      { t: "Run a 4-scene overfit test and check learning rate / checkpoint weights", r: "m2" },
+      { t: "Ask whether weak plumes were drowned out and test a targeted loss/sampling hypothesis", r: "m3" },
+      { t: "Visualize TP/FP/FN overlays and check threshold / precision-recall curves", r: "m4" }
+    ]},
+    { q: "3. Which Python tools do you enjoy (or want to master) most?", opts: [
+      { t: "Rasterio, Pandas manifests, NumPy array hygiene, geospatial metadata", r: "m1" },
+      { t: "PyTorch nn.Module, DataLoader, AdamW, checkpointing, YAML configs", r: "m2" },
+      { t: "WeightedRandomSampler, Focal Loss, controlled experiment design", r: "m3" },
+      { t: "Scikit-learn metrics, Matplotlib visual galleries, Streamlit interactive apps", r: "m4" }
+    ]},
+    { q: "4. What kind of engineering win feels most rewarding?", opts: [
+      { t: "Guaranteeing 0% flight leakage and crystal-clear QC overlays for the whole team", r: "m1" },
+      { t: "Delivering a rock-solid, repeatable U-Net baseline that anyone can reload", r: "m2" },
+      { t: "Proving via an ablation table that our novel training method boosts weak-plume recall", r: "m3" },
+      { t: "Demoing a live interactive triage dashboard that shows real-world dollar impact", r: "m4" }
+    ]},
+    { q: "5. How do you prefer to communicate technical work?", opts: [
+      { t: "Data cards, schema tables, and clean file/license provenance docs", r: "m1" },
+      { t: "Reproducible training commands, configs, and run-ID logs", r: "m2" },
+      { t: "Hypothesis statements, controlled comparison tables, and failure-mode analyses", r: "m3" },
+      { t: "Charts, visual error galleries, live UI walkthroughs, and executive summaries", r: "m4" }
+    ]},
+    { q: "6. Which research gap from our proposal grabs your attention most?", opts: [
+      { t: "Harmonizing sensors, verifying wind alignment, and checking data quality", r: "m1" },
+      { t: "Closing the segmentation IoU bottleneck with clean U-Net baselines", r: "m2" },
+      { t: "Making invisible weak plumes (<200–1000 kg/h) detectable via curriculum learning", r: "m3" },
+      { t: "Eliminating operational false alarms so regulators & energy crews trust the alerts", r: "m4" }
+    ]}
+  ];
+
+  const roleCatalog = {
+    m1: { name: "Member 1 — Data & Geospatial Lead", files: "src/data/schema.py, src/data/reader_starcop.py, src/data/build_manifest.py, data/README.md", desc: "You own dataset access, GeoTIFF reading, preprocessing normalization, leak-free flight splits, and QC overlays." },
+    m2: { name: "Member 2 — Baseline Model & Training Lead", files: "src/models/threshold_baseline.py, src/models/unet.py, src/training/train_starcop.py", desc: "You own reproducible baselines (threshold + CompactUNet), overfit checks, 2-seed runs, and saved checkpoints." },
+    m3: { name: "Member 3 — Methodology & Robustness Lead", files: "src/training/curriculum.py, configs/starcop_swcl.yaml, configs/starcop_ablation_no_curriculum.yaml", desc: "You own Weak-Plume Curriculum Learning, single-variable ablations, and false-positive robustness experiments." },
+    m4: { name: "Member 4 — Evaluation, Triage & Demo Lead", files: "src/evaluation/metrics.py, src/evaluation/operational_triage.py, src/evaluation/report_generator.py, app/streamlit_app.py", desc: "You own independent evaluation, PR/ROC curves, TP/FP/FN galleries, operational triage economics, feasibility gates, and the Streamlit app." }
+  };
+
+  function getRoleRanking() {
+    const scores = { m1: 0, m2: 0, m3: 0, m4: 0 };
+    Object.values(state.roleAnswers).forEach((r) => { if (scores[r] !== undefined) scores[r]++; });
+    return Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  }
+
+  function renderRoleQuiz() {
+    const container = document.getElementById("roleQuizContainer");
+    container.innerHTML = roleQuestions.map((rq, qi) => `
+      <div class="quiz-q" style="margin-bottom:14px;">
+        <p>${rq.q}</p>
+        <div class="quiz-opts">
+          ${rq.opts.map((o) => `
+            <button class="quiz-opt ${state.roleAnswers[qi] === o.r ? "btn-active" : ""}" data-rq="${qi}" data-role="${o.r}">${o.t}</button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-rq]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.roleAnswers[btn.dataset.rq] = btn.dataset.role;
+        saveState();
+        renderRoleQuiz();
+      });
+    });
+
+    const answered = Object.keys(state.roleAnswers).length;
+    const resBox = document.getElementById("roleResultBox");
+    if (answered === roleQuestions.length) {
+      const ranked = getRoleRanking();
+      const top1 = roleCatalog[ranked[0][0]];
+      const top2 = roleCatalog[ranked[1][0]];
+      resBox.style.display = "block";
+      resBox.innerHTML = `
+        <strong>#1 Best-Fit Role: ${top1.name}</strong><br />
+        ${top1.desc}<br />
+        <span style="font-size:0.82rem; color:var(--muted);">Core files: <code>${top1.files}</code></span><br /><br />
+        <strong>#2 Runner-Up Preference: ${top2.name}</strong>
+      `;
+    } else {
+      resBox.style.display = "none";
+    }
+  }
+  renderRoleQuiz();
+
+  // ---------- Readiness Checkboxes & Copy Summary ----------
+  document.querySelectorAll('input[data-check]').forEach((el) => {
+    el.checked = Boolean(state.checks[el.dataset.check]);
+    el.addEventListener("change", () => {
+      state.checks[el.dataset.check] = el.checked;
+      saveState();
+    });
+  });
+
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      navigator.clipboard?.writeText(btn.dataset.copy);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+
+  document.getElementById("copySummaryBtn").addEventListener("click", () => {
+    const name = (document.getElementById("studentNameInput").value || "Teammate").trim();
+    const qDone = Object.values(state.quizzes).filter(Boolean).length;
+    const cDone = Object.values(state.checks).filter(Boolean).length;
+    const ranked = getRoleRanking();
+    const hasRole = Object.keys(state.roleAnswers).length === roleQuestions.length;
+    const top1 = hasRole ? roleCatalog[ranked[0][0]].name : "Role quiz not finished yet";
+    const top2 = hasRole ? roleCatalog[ranked[1][0]].name : "n/a";
+    const text = [
+      `Methane Detection ML — Pre-Assignment Readiness Summary`,
+      `Name: ${name}`,
+      `Module Quizzes Passed: ${qDone}/7`,
+      `Readiness Checks Done: ${cDone}/5`,
+      `Top Role Preference #1: ${top1}`,
+      `Top Role Preference #2: ${top2}`
+    ].join("\n");
+    navigator.clipboard?.writeText(text);
+    document.getElementById("copyStatus").textContent = "Copied summary! Paste it to your Team Leader.";
+    setTimeout(() => { document.getElementById("copyStatus").textContent = ""; }, 3500);
+  });
+
+  // ---------- Searchable Glossary Drawer ----------
+  const glossary = [
+    ["AVIRIS-NG", "NASA airborne hyperspectral imaging spectrometer (~5 m ground resolution) used to capture the STARCOP methane dataset."],
+    ["Ablation Study", "Removing or changing ONE single component (e.g., turning off curriculum scheduling while keeping Focal-Dice loss) to prove what actually drove a performance change."],
+    ["AUPRC", "Area Under the Precision-Recall Curve. Much more informative than AUROC or Accuracy when positive plumes cover <1% of pixels."],
+    ["AUROC", "Area Under the ROC Curve (True Positive Rate vs. False Positive Rate across all thresholds)."],
+    ["Batch [B, C, H, W]", "4D PyTorch image tensor: Batch size × Channels (4 for RGB+mag1c) × Height (256) × Width (256)."],
+    ["Checkpoint (.pt)", "Saved snapshot of trained PyTorch model weights (state_dict), epoch, and seed so inference can be reproduced later."],
+    ["CRS (Coordinate Reference System)", "Geospatial projection stored inside GeoTIFF headers (e.g., EPSG:32613) mapping pixels to real Earth coordinates."],
+    ["Curriculum Learning (SW-CL)", "Training strategy that introduces easy/strong plumes first (Phase 1 warmup) before progressively ramping in harder weak plumes (Phase 2)."],
+    ["Data Leakage", "When information from the test set accidentally leaks into training (e.g., splitting adjacent tiles from the same airplane flight across train and test)."],
+    ["Dice Score (Pixel F1)", "2·TP / (2·TP + FP + FN). Primary segmentation metric balancing plume recall and false-alarm precision."],
+    ["ERA5 Wind", "Global meteorological reanalysis dataset providing 10 m wind vectors (u, v). Not bundled natively in STARCOP scenes."],
+    ["False Positive Rate (FPR)", "FP / (FP + TN). Fraction of clean background pixels falsely flagged as methane — critical to minimize costly truck rolls."],
+    ["Focal Loss", "Modified cross-entropy that down-weights easy background pixels by (1 - p_t)^gamma so gradients focus on hard, faint weak plumes."],
+    ["GeoTIFF (.tif)", "Raster image format embedding geospatial CRS and affine transform metadata; read in Python via rasterio."],
+    ["IME / CSF", "Integrated Mass Enhancement & Cross-Sectional Flux: physics equations estimating emission rate Q (kg/h) from a plume mask + effective wind speed U_eff."],
+    ["IoU (Jaccard Index)", "TP / (TP + FP + FN). Pixel overlap ratio between predicted plume mask and ground-truth mask."],
+    ["mag1c", "Matched-filter methane column enhancement map (ppm·m) provided with STARCOP highlighting CH₄ absorption anomalies."],
+    ["Manifest (manifest.csv)", "Versioned CSV table indexing every verified sample, its relative file path, flight ID, CRS, and plume strength so code never reads untracked ad-hoc files."],
+    ["Overfitting", "When a model memorizes training scenes (low train loss) but degrades on unseen validation flights (rising val loss)."],
+    ["qplume", "Estimated methane emission rate (kg/h) in STARCOP metadata used to stratify strong (>=1000 kg/h) vs. weak (<1000 kg/h) plumes."],
+    ["Semantic Segmentation", "Predicting a class label (plume vs. background) for every individual pixel in an image."],
+    ["Skip Connection", "Direct bridge in a U-Net copying high-resolution encoder feature maps to the decoder to preserve crisp plume boundaries."],
+    ["STARCOP", "Benchmark hyperspectral methane plume segmentation dataset (Růžička et al., Scientific Reports 2023; Zenodo 7863343)."],
+    ["U-Net", "Encoder-decoder CNN shaped like a 'U' with skip connections, widely used for medical and satellite segmentation."]
+  ];
+
+  const drawer = document.getElementById("glossaryDrawer");
+  const backdrop = document.getElementById("drawerBackdrop");
+  const gList = document.getElementById("glossaryList");
+  const gSearch = document.getElementById("glossarySearch");
+
+  function renderGlossary(filter) {
+    const f = (filter || "").toLowerCase();
+    const matches = glossary.filter(([k, v]) => k.toLowerCase().includes(f) || v.toLowerCase().includes(f));
+    gList.innerHTML = matches.length
+      ? matches.map(([k, v]) => `<div class="gloss-item"><strong>${k}</strong><span>${v}</span></div>`).join("")
+      : `<p style="color:var(--muted); font-size:0.85rem;">No matching terms found.</p>`;
+  }
+  function toggleDrawer(open) {
+    drawer.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    if (open) gSearch.focus();
+  }
+  document.getElementById("openGlossaryBtn").addEventListener("click", () => toggleDrawer(true));
+  document.getElementById("closeGlossaryBtn").addEventListener("click", () => toggleDrawer(false));
+  backdrop.addEventListener("click", () => toggleDrawer(false));
+  gSearch.addEventListener("input", () => renderGlossary(gSearch.value));
+  renderGlossary("");
+
+  updateProgressUI();
+})();
+</script>
+</body>
+</html>

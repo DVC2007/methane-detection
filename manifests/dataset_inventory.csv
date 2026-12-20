@@ -1,12 +1,12 @@
 dataset_name,source_url,access_status,license,sensor,task_labels,file_format,sample_count_verified,sample_opened,open_questions
-STARCOP,https://github.com/spaceml-org/STARCOP,verified_open,GPL-3.0,AVIRIS-NG,segmentation ,.tif,3208,yes,Individual TOA spectral bands stored as separate .tif files per scene; requires reader assembly into 3D array; wind vectors require ERA5 alignment
-MARS-EMIT,not verified,verified_open,not verified,EMIT,segmentation ,not verified,multi-scene,no,Is wind (ERA5) included per sample? What is the label format? Download size?
-CH4Net Benchmark,not verified,not_checked,not verified,Sentinel-2,segmentation ,not verified,10046,no,Are masks and scene-level labels both provided? Licence?
-S2MetNet,not verified,not_checked,not verified,Sentinel-2,not verified,not verified,7000,no,Are emission-rate targets and wind speeds provided with units?
-Synthetic Sentinel-2 (Rouet-Leduc),https://huggingface.co/datasets/tacofoundation/methaneset,verified_open,not verified,Sentinel-2,not verified,not verified,1.65M pairs,no,Is the full set downloadable or only a subset? Size?
-UnorthoDOS,not verified,not_checked,not verified,EMIT,not verified,not verified,not verified,no,Is the strong/weak split labelled in the files?
-Orthorectified EMIT Benchmark,not verified,not_checked,not verified,EMIT,not verified,not verified,not verified,no,Same questions as UnorthoDOS; relationship between the two?
-MARS-EnMAP,not verified,not_checked,not verified,EnMAP,segmentation ,not verified,multi scene,no,Access route and licence?
-MARS-PRISMA,not verified,not_checked,not verified,PRISMA,segmentation ,not verified,multi scene,no,Access route and licence? PRISMA data often needs registration.
-METER-ML,not verified,not_checked,not verified,Sentinel-2 + NAIP,source mapping,not verified,multi class,no,Source-mapping task; is it useful for plume segmentation at all?
-Four Corners AVIRIS-NG,not verified,not_checked,not verified,AVIRIS-NG,classif + seg,not verified,46 flight strip,no,Public access? Very large flight strips; feasible on our hardware?
+STARCOP,https://doi.org/10.5281/zenodo.7863343,verified_open,CC-BY-NC-4.0 (dataset) / GPL-3.0 (code),AVIRIS-NG,segmentation,GeoTIFF (.tif),3208 (full corpus) / 342 (STARCOP_test.zip),yes,Individual TOA spectral bands + mag1c.tif + labelbinary.tif per scene; ERA5 wind not bundled in scenes
+MARS-EMIT,not verified,not_checked,not verified,EMIT,segmentation,not verified,not verified,no,Needs official source URL verification; confirm whether ERA5 wind and labels are bundled
+CH4Net Benchmark,not verified,not_checked,not verified,Sentinel-2,segmentation,not verified,10046 (literature),no,Verify public download link, licence, and whether both masks and scene labels are bundled
+S2MetNet,not verified,not_checked,not verified,Sentinel-2,quantification (literature),not verified,7000 (literature),no,Verify public access, emission-rate units, and wind-speed metadata before enabling quantification
+Synthetic Sentinel-2 (Rouet-Leduc),https://huggingface.co/datasets/tacofoundation/methaneset,verified_open,not verified,Sentinel-2,not verified,not verified,1.65M pairs (literature),no,Licence and local subset download schema not yet opened in notebook
+UnorthoDOS,not verified,not_checked,not verified,EMIT,not verified,not verified,not verified,no,Verify download access and strong/weak split columns
+Orthorectified EMIT Benchmark,not verified,not_checked,not verified,EMIT,not verified,not verified,not verified,no,Verify relationship to UnorthoDOS and public access
+MARS-EnMAP,not verified,not_checked,not verified,EnMAP,segmentation (literature),not verified,not verified,no,Access route and licence unverified
+MARS-PRISMA,not verified,not_checked,not verified,PRISMA,segmentation (literature),not verified,not verified,no,Access route and licence unverified; PRISMA L1 often requires registration
+METER-ML,not verified,not_checked,not verified,Sentinel-2 + NAIP,source mapping (literature),not verified,not verified,no,Source-mapping multi-class task rather than pixel plume segmentation
+Four Corners AVIRIS-NG,not verified,not_checked,not verified,AVIRIS-NG,classif + seg (literature),not verified,46 flight strips (literature),no,Public access and memory feasibility for 23000x1500 strips unverified

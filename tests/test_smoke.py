@@ -48,7 +48,7 @@ def test_reproducibility_and_device() -> None:
     second = torch.rand(3)
 
     assert torch.equal(first, second)
-    assert get_device().type in ("cpu", "cuda")
+    assert get_device().type in ("cpu", "cuda", "mps")
 
 
 def test_synthetic_dataset_shapes() -> None:

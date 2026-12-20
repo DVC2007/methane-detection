@@ -1,42 +1,29 @@
-# Methodology and Advanced Experiment Research
-**Owner:** Member 3
-**Date:** October 7, 2026
+# Methodology and Advanced Experiment Plan
 
-## 1. Primary Advanced Method: FiLM-based Wind-Conditioned U-Net
-**Description:** 
-Instead of basic input-level concatenation, we will use Feature-wise Linear Modulation (FiLM). The model will pass $u$ and $v$ wind vectors through a dense network to generate scale ($\gamma$) and shift ($\beta$) parameters. These parameters will globally modulate the feature maps at the U-Net bottleneck, guiding the network to activate filters relevant to the current wind direction.
+**Owner:** Methodology Lead (Updated after real STARCOP schema verification)
 
-**Prerequisites & Expected Inputs:**
-*   **Image Data:** `[B, C, H, W]` float32 satellite image tensor.
-*   **Wind Data:** `[B, 2]` tensor containing $u$ and $v$ wind vectors.
-*   **Baseline:** Standard U-Net architecture (from Member 2) for fair comparison.
+## 1. Go / No-Go Data Verification Summary
 
-**Risks & Limitations (Go/No-Go factor):**
-*   *Data Risk:* Member 1 has flagged that ERA5 wind vectors currently lack external spatial alignment for the STARCOP dataset. 
-*   *Mitigation:* FiLM applies wind conditions globally to latent features rather than pixel-by-pixel, making it highly robust to spatial misalignment. However, if the wind data is completely inaccessible, this method fails.
+| Candidate Advanced Method | Required Verified Inputs | Verified in STARCOP? | Decision |
+| :--- | :--- | :--- | :--- |
+| **Weak-Plume Curriculum Learning (SW-CL)** | `[C, H, W]` image, `[1, H, W]` binary mask, verified `qplume` / plume-strength metadata | **YES** (`mag1c.tif`, 8 TOA bands, `labelbinary.tif`, `qplume` / area-SNR metadata) | **GO (Primary)** |
+| **FiLM Wind-Conditioned U-Net / WC-TransUNet** | Spatially & temporally aligned ERA5 10 m wind vectors `(u, v)` per scene | **NO** (not bundled in STARCOP scene folders; `wind = None`) | **NO-GO (Deferred until ERA5 / MARS-EMIT verified)** |
+| **Cross-Sensor Adapter Network (CSAN)** | ≥2 opened sensors + documented spectral harmonization protocol | **NO** (only AVIRIS-NG STARCOP verified open) | **NO-GO (Scoped Design)** |
+| **Physics-Informed Emission Regression (PI-ERR)** | Verified emission-rate targets + aligned wind speed `U_eff` + units | **NO** (wind speed missing) | **NO-GO (Scoped Design)** |
 
-## 2. Fallback Method: Weak-Plume Curriculum Learning
-**Description:** 
-A purely data-driven approach requiring no weather data. We will implement a custom PyTorch DataLoader that sorts training samples by difficulty (plume strength/pixel count). The model will train on massive, obvious leaks first, and gradually be exposed to faint leaks.
+## 2. Controlled Experimental Matrix (Identical Split, Seeds & Evaluator)
 
-**Prerequisites & Expected Inputs:**
-*   **Image Data:** Standard image `[B, C, H, W]` and binary mask `[B, 1, H, W]`.
-*   **Metadata:** A "difficulty" or "plume concentration" metric assigned to every sample in the canonical reader.
+All models below run on the exact same frozen flight-grouped STARCOP split (`manifests/splits.csv`), same resolution (`256x256`), same seeds (`42`, `123`), and same independent `sample_id`-joined evaluator (`src/evaluation/evaluator.py`):
 
-**Risks & Limitations:**
-*   Requires Member 1 to verify that plume strength metadata exists and is reliable in the chosen dataset.
+| Experiment Group | Config File | Architecture | Loss Function | Sampling Strategy | Purpose |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Baseline 0** | `configs/starcop_threshold_baseline.yaml` | `mag1c` threshold (tuned strictly on `val`) | n/a | n/a | Non-DL matched-filter physical baseline |
+| **Baseline 1** | `configs/starcop_unet_baseline.yaml` | `CompactUNet` (`in=4`, `base=24`) | `BCEDiceLoss` (`pos_weight=5.0`) | Uniform random shuffle | Standard deep-learning baseline |
+| **Proposed (SW-CL)** | `configs/starcop_swcl.yaml` | `CompactUNet` (`in=4`, `base=24`) | `FocalDiceLoss` (`gamma=2.0`, `weak_loss_weight=1.5`) | **Two-phase progressive curriculum** (`Phase 1` strong+bg warmup → `Phase 2` difficulty-gated weak-plume ramp) | Tests whether emission-aware curriculum improves weak-plume segmentation without harming strong-plume or FPR |
+| **Ablation (No Curriculum)** | `configs/starcop_ablation_no_curriculum.yaml` | `CompactUNet` (`in=4`, `base=24`) | `FocalDiceLoss` (`gamma=2.0`, `weak_loss_weight=1.5`) | Static weighted sampling from Epoch 1 (no progressive gating) | Single-component ablation isolating the effect of the progressive curriculum schedule vs. Focal-Dice + static reweighting |
 
-## 3. Verification of Claims
-*   **Literature-supported facts:** Curriculum learning accelerates convergence on difficult datasets (Bengio et al., 2009). FiLM is a proven architecture for visual reasoning and conditioning without spatial constraints (Perez et al., 2018).
-*   **Proposed ideas:** Utilizing FiLM specifically at the U-Net bottleneck to overcome the resolution mismatch between coarse ERA5 weather data and high-resolution Sentinel-2 imagery.
-*   **Claims requiring team experiments:** We hypothesize that the FiLM-based U-Net will outperform both the baseline U-Net and early-concatenation methods in reducing False Positives, but this must be empirically measured.
+## 3. Claim Separation (Scientific Integrity)
 
-## 4. Controlled Variables & Integration
-To ensure a fair comparison against Member 2's baseline, our experiment will lock the following variables:
-*   Identical train/test split policy.
-*   Identical random seeds and augmentations.
-*   Identical evaluation script and metrics.
-
-## 5. Recommendation
-**Provisional GO on FiLM Wind-Conditioning.** 
-This provides above-medium novelty while actively circumventing the spatial alignment risks identified in Issue #2.
+- **Literature-supported facts:** Curriculum learning can improve convergence on imbalanced tasks (Bengio et al., 2009); HyperSTARCOP uses AVIRIS-NG RGB + `mag1c` inputs on STARCOP (Růžička et al., 2023).
+- **Hypothesis under test:** Progressive difficulty scheduling (strong warmup followed by difficulty-gated weak-plume ramp) improves held-out weak-plume micro-Dice/IoU compared with both standard U-Net training and static reweighting alone.
+- **Measured evidence:** Reported exclusively in `reports/measured_results.md` after runs complete, traced to saved `results/<run_id>/` artifacts.

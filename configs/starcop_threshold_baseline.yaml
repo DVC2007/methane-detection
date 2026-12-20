@@ -1,0 +1,16 @@
+project: methane-detection
+experiment_group: mag1c_threshold_baseline
+seed: 42
+data:
+  dataset_name: STARCOP
+  manifest: manifests/manifest.csv
+  split_file: manifests/splits.csv
+  channels: mag1c_only
+  target_size: 256
+model:
+  name: mag1c_threshold_baseline
+  task: segmentation
+  in_channels: 1
+  candidate_thresholds_ppmm: [150, 200, 250, 300, 350, 400, 500, 600, 750, 900, 1100]
+evaluation:
+  primary_metric: micro_dice
