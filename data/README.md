@@ -31,3 +31,14 @@ curl -fL -C - https://zenodo.org/records/7863343/files/STARCOP_test.zip -o data/
 unzip -q data/raw/STARCOP/STARCOP_test.zip -d data/raw/STARCOP/
 python -m src.data.build_manifest --data-root data/raw/STARCOP
 ```
+
+## Data Hygiene Checklist
+
+Before using STARCOP scenes for training or evaluation, verify:
+
+- **Raw data protection:** Keep original dataset files under `data/raw/`; confirm Git ignores raw data and do not commit downloaded datasets.
+- **NaN/Inf sanitization:** Check image channels and `mag1c` for non-finite values. Replace NaN and positive/negative infinity with `0.0` during preprocessing and retain the sanitization counts.
+- **CRS verification:** Check that each scene has a valid CRS and that spatial metadata is consistent before combining or comparing scenes. The reader records CRS but does not currently enforce this check.
+- **Binary mask verification:** Inspect the original `labelbinary.tif` values and confirm they contain only `{0, 1}` before preprocessing. The reader converts values greater than zero to `1`; this conversion alone does not validate the original mask.
+- **Flight split leakage:** Keep every scene from the same `flight_id` in exactly one of train, validation, or test. Verify that all pairwise flight-ID intersections are empty; the manifest builder includes assertions for this.
+
