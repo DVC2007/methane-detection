@@ -13,6 +13,13 @@ from src.utils.reproducibility import get_device, set_seed
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
+def test_starcop_baseline_config_is_valid() -> None:
+    config = load_config(REPOSITORY_ROOT / "configs" / "starcop_unet_baseline.yaml")
+
+    assert config["model"]["in_channels"] == 4
+    assert config["seed"] == 42
+    assert config["training"]["loss"]["name"] == "bce_dice"
+
 
 def test_project_scaffold_exists() -> None:
     expected_paths = [
